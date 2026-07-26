@@ -1,5 +1,5 @@
 '''
- This file implements the qutrit norm solving algorithm a desired norm defined by Gustafson et al.
+ This file implements the qutrit norm solving algorithm given a desired norm defined by Gustafson et al.
  It returns the eisenstein integer which has the input norm, if it exists.
 
  Date 25/07/2026
