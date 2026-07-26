@@ -1,3 +1,9 @@
+# Qutrit Householder Search
+
+The full implementation of the Householder Search Algorithm (householder_search.py) outlined by Gustafson et al., including norm solving algorithm (solve_norm.py) and lattice point enumeration algorithm (enumerate_candidates.py) is included along with tests for various theta.
+
+The search outputs a matrix in the C+R (and therefore C+T) group in dimension 3 which approximates the Rz rotation matrix with given theta within epsilon precision. This matrix can then be synthesized using either the qutrit synthesis algorithm in the C+T case, or the algorithm outlined by Gustafson et al. in the C+R case.
+
 # Ququint-Synthesis
 
 Verify_Disyllable_Separation.m is the system-of-linear-congruences solver that makes the computational proof of Lemma 3.14. Such utilizes MATLAB as I (Weslee) am more comfortable with that over Python as I come from a Neuroscience background with MATLAB being the dominant programming language of the field. When I ran it on my laptop, all checks passed, but it took ~4.5 hours to run, so make sure your computer / laptop won't shut down if left alone, nothing else is using CPU/memory as it runs, and maybe go on prolonged break. For example, I ended up going to a sushi restaurant for dinner while I let it run. Hopefully, this computational proof is replaced with an algebraic proof soon.
