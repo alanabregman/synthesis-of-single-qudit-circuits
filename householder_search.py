@@ -76,5 +76,5 @@ def householder_search(theta: float, epsilon: float, c: float):
                     reflection_cof = identity_cof - 2 * vvdag_cof
                     # coefficients after multiplying by X01
                     V_cof = reflection_cof[[1, 0, 2], :, :]
-                    return V_cof, f  # V approximates Rz - return coefficients! (And f)
+                    return V, V_cof, f  # V approximates Rz - return coefficients! (And f)
         f += 1 # no viable V for current f - increase and try again
