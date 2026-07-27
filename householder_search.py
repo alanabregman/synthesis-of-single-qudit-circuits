@@ -63,7 +63,7 @@ def householder_search(theta: float, epsilon: float, c: float):
 
                          [(v2_b0*v1_a0 + v2_b1*v1_a1, v1_a0*v2_b1, v2_b0*v1_a1),
                          (v2_b0**2 + v2_b1**2, v2_b1*v2_b0, v2_b1*v2_b0),
-                         (v2_b0*v3_c0 + v2_b1 * v3_c1, v2_b0 * v3_c1, v3_c0 * v2_b1)],
+                         (v2_b0*v3_c0 + v2_b1 * v3_c1, v2_b1 * v3_c0, v3_c1 * v2_b0)],
 
                          [(v3_c0*v1_a0 + v3_c1*v1_a1, v1_a0*v3_c1, v3_c0*v1_a1),
                          (v3_c0 * v2_b0 + v3_c1 * v2_b1, v2_b0 * v3_c1, v3_c0 * v2_b1),
