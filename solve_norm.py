@@ -23,8 +23,8 @@ def solve_norm(norm):
         p = math.sqrt(max(rad, 0))
         # Check if p +- q are integers within floating point error
         if math.isclose(q+p, round(q+p), abs_tol=1e-10):
-            return (p+q) + 2*q*w
+            return np.array((p+q), 2*q)
         elif math.isclose(q-p, round(q-p), abs_tol=1e-10):
-            return (q-p) + 2*q*w
+            return np.array((q-p), 2*q)
         q += 1/2
     return None
