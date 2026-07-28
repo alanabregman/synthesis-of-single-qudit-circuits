@@ -29,12 +29,26 @@
 
 from itertools import product
 
-from instantiations import (
+from instantiations import (Omega3,
     H, S, mult, mult2, topleft, f_of,
     D_gate, R_gate, X_gate, D_inverse, IDENTITY,
     H2, X, Z, H3
 )
 from clifford_table import T_D
+
+# create a converter that accesses the list of outputs from householder and grabs the coefficient matrix
+
+def converter(result):
+    V_cof = result[1]
+    f = result[2]
+    V = tuple(
+        tuple(
+            Omega3(entry[0] - entry[2], entry[1] - entry[2], 2 * f).reduce()
+            for entry in row
+        )
+        for row in V_cof
+    )
+    return V
 
 def decomposition(V):
     """Takes V in U(3,R_3,chi) and returns decomposition into (C+R)3 gates"""
