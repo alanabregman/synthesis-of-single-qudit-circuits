@@ -809,6 +809,38 @@ def matrix_from_coefficients(
         ]
     )
 
+# Modify Qutrit Householder Approximate Synthesis outputs for our inputs
+# So far, approximate synthesis has (a + b*omega + c*omega^2 / 3^denominator_power
+# As omega = zeta_9^3, then omega^2 = zeta_9^6 = -zeta_9^3 - 1, so
+# that means we substitute = (a-c) + (b-c)*zeta_9^3
+def matrix_from_householder(V_cof: Sequence[Sequence[Sequence[float]]], denominator_power: int,
+                            *, tolerance: float = 1e-9) -> Matrix3:
+    rows = []
+    for i in range(3):
+        row = []
+        for j in range(3):
+
+            # Get coefficients of diagonal matrix and ensure it's an integer
+            raw_coefficients = V_cof[i][j]
+            rounded = tuple(
+                int(round(float(value)))
+                for value in raw_coefficients
+            )
+
+            for value, integer_value in zip(raw_coefficients, rounded):
+                if abs(float(value) - integer_value) > tolerance:
+                    raise ValueError(
+                        f"V_cof[{i}][{j}] needs to be an integer, but "
+                        f"value {value!r} has too large a floating point error from {integer_value!r}."
+                    )
+
+            a, b, c = rounded
+
+            coefficients = (a-c, 0, 0, b-c, 0, 0)
+            row.append((coefficients, denominator_power))
+        rows.append(row)
+    return matrix_from_coefficients(rows)
+
 # Look at (1) is zeta^6 formula correct, (2) is (1 + 2 omega)^2 = -3
 # (3) Is H, S, T unitary, (4) d_chi(H) = 3, (5) ???, (6) |mathcal(P)| = 54, |terminals| = 164
 def _self_test() -> None:
