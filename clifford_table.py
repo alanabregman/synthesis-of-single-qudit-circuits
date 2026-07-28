@@ -9,11 +9,11 @@ CACHE_PATH = "t_d_cache.pkl"
 def build_T_D():
     T_D = {IDENTITY: []}
     queue = deque([IDENTITY])
-    generators = [("H2", H2), 
-                  ("X", X),
-                  ("Z", Z),
-                  ("R", R_gate(1)), 
-                  ("D100", D_gate(1,0,0))]
+    generators = [(("H2"), H2), #X_01
+                  (("X", 1), X), #X 3 level "shift"
+                  (("Z"), Z), #D(0,1,2) "clock"
+                  (("R"), R_gate(1)), 
+                  (("D",1,0,0), D_gate(1,0,0))]
     while queue:
         M = queue.popleft()
         word_so_far = T_D[M]
