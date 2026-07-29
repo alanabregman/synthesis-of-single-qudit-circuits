@@ -389,8 +389,8 @@ def _print_summary(records, count_key, label):
 def _grid_angles():
     angles = list(
         np.linspace(
-            -math.pi,
-            math.pi,
+            -0.5*math.pi,
+            0.5*math.pi,
             GRID_SIZE,
             endpoint=False,
         )
