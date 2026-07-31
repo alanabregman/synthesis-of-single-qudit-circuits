@@ -1,6 +1,6 @@
 """
 These tests compare exact Clifford+T and Clifford+R decompositions of matrices
-returned by the Householder search for various values of theta over three different epsilon values.
+returned by the Householder search for 100 random values of theta over three different epsilon values.
 
 Expected Householder return:
     V, V_cof, f = householder_search(theta, epsilon, c)
