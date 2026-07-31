@@ -4,12 +4,6 @@ returned by the Householder search for various values of theta over three differ
 
 Expected Householder return:
     V, V_cof, f = householder_search(theta, epsilon, c)
-
-Run the special-angle integration test:
-    python -m unittest -v test_decomposition_comparison.py
-
-Run the complete grid:
-    RUN_DECOMPOSITION_GRID=1 python -m unittest -v test_decomposition_comparison.py
 """
 
 
@@ -461,11 +455,11 @@ class TestCliffordT(unittest.TestCase):
         )
         _print_summary(records, "T_count", "Clifford+T")
 
-
+'''
 @unittest.skipUnless(
     os.environ.get("RUN_R_GRID") == "1",
     "Set RUN_R_GRID=1 to run the Clifford+R grid",
-)
+)'''
 class TestCliffordRGrid(unittest.TestCase):
     def test_full_grid(self):
         records = []
