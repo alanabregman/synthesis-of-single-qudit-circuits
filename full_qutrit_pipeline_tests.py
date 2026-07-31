@@ -381,14 +381,10 @@ def _print_summary(records, count_key, label):
 
 
 def _grid_angles():
-    angles = list(
-        np.linspace(
-            -0.5*math.pi,
-            0.5*math.pi,
-            GRID_SIZE,
-            endpoint=False,
-        )
-    )
+    angles = []
+    for i in range(GRID_SIZE):
+        angles.append(random.uniform(-0.5*math.pi, 0.5*math.pi))
+
     angles.extend(SPECIAL_ANGLES)
 
     unique = []
