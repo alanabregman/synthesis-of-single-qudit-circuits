@@ -129,29 +129,34 @@ def _householder_result(theta, epsilon):
     return V, V_cof, f, error
 
 
-def _count_nontrivial_r(tokens):
-    return sum(
-        1
-        for token in tokens
-        if token
-        and token[0] == "R"
-        and len(token) >= 2
-        and int(token[1]) % 2 != 0
-    )
+# def _count_nontrivial_r(tokens):
+#     return sum(
+#         1
+#         for token in tokens
+#         if token
+#         and token[0] == "R"
+#         and len(token) >= 2
+#         and int(token[1]) % 2 != 0
+#     )
 
 
 def _run_r_case(theta, epsilon):
     # Lazy import: a failure in Clifford+T cannot affect this path.
     from qutrit_exact_synthesisR import (
         converter,
-        decomposition,
+        CR_decomposition,
     )
 
-    V, V_cof, f, error = _householder_result(theta, epsilon)
+    search_output = (_householder_result(theta, epsilon))
+    V_cof = search_output[1]
+    f = search_output[2]
+    error = search_output[3]
 
-    householder_result = (V, V_cof, f)
-    exact_matrix = converter(householder_result)
-    tokens = decomposition(exact_matrix)
+    V_Omega3 = converter(V_cof, f)
+    tokens = (CR_decomposition(V_Omega3))
+
+    word = tokens[0]
+    R_count = tokens[1] + tokens[2]
 
     return {
         "theta": float(theta),
@@ -159,9 +164,10 @@ def _run_r_case(theta, epsilon):
         "epsilon": float(epsilon),
         "f": int(f),
         "error": error,
-        "R_count": int(_count_nontrivial_r(tokens)),
-        "R_word": repr(tokens),
+        "R_count": R_count,
+        "C+R_word": word,
     }
+
 
 
 def _run_t_case(theta, epsilon):
@@ -513,3 +519,4 @@ class TestCliffordTGrid(unittest.TestCase):
 if __name__ == "__main__":
     multiprocessing.freeze_support()
     unittest.main()
+
