@@ -2,9 +2,6 @@
  This file implements the qutrit Householder Search algorithm given theta, epsilon error, and c
  defined by Gustafson et al.. It returns a matrix that approximates the rotation matrix defined by theta with epsilon
  precision, taking into account the contraction factor c.
-
- Date 25/07/2026
- @author Alana Bregman
 '''
 
 import math
@@ -50,8 +47,8 @@ def householder_search(theta: float, epsilon: float, c: float):
             norm = 3**f - v1_a0**2 + v1_a0*v1_a1 - v1_a1**2 - v2_b0**2 + v2_b0*v2_b1 - v2_b1**2  # 3^f - norms of v1 and v2
             v3 = solve_norm(norm)
             if v3 is not None:  # viable v3 with norm equal to norm variable exists
-                v3_c0 = v3[0]
-                v3_c1 = v3[1]
+                v3_c0 = int(v3[0])
+                v3_c1 = int(v3[1])
                 v3 = v3_c0 + v3_c1*w
                 v = (1 / (chi ** f)) * np.array([v1, v2, v3])  # make our unit vector v
                 V = np.dot(X01, np.identity(3) - 2 * np.outer(v, np.conjugate(v)))  # make our approximate matrix V
@@ -67,8 +64,8 @@ def householder_search(theta: float, epsilon: float, c: float):
 
                          [(v3_c0*v1_a0 + v3_c1*v1_a1, v1_a0*v3_c1, v3_c0*v1_a1),
                          (v3_c0 * v2_b0 + v3_c1 * v2_b1, v2_b0 * v3_c1, v3_c0 * v2_b1),
-                         (v3_c0**2 + v3_c1**2, v3_c1*v3_c0, v3_c1*v3_c0)]])
-                    identity_cof = np.zeros((3, 3, 3))
+                         (v3_c0**2 + v3_c1**2, v3_c1*v3_c0, v3_c1*v3_c0)]],dtype=object)
+                    identity_cof = np.zeros((3, 3, 3),dtype=object)
                     identity_cof[0, 0, 0] = 3**f
                     identity_cof[1, 1, 0] = 3**f
                     identity_cof[2, 2, 0] = 3**f
@@ -78,3 +75,4 @@ def householder_search(theta: float, epsilon: float, c: float):
                     V_cof = reflection_cof[[1, 0, 2], :, :]
                     return (V, V_cof, f)  # V approximates Rz - return coefficients! (And f)
         f += 1 # no viable V for current f - increase and try again
+
