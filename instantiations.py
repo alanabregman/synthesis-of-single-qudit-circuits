@@ -4,9 +4,6 @@
 
 
 
-from itertools import product
-from typing import Tuple
-
 from dataclasses import dataclass
 
 
@@ -37,9 +34,9 @@ def mult(matrices):
         result = mult2(result,M)
     return result
 
-def times_chi(a,b):
-    """Multiply (a + b*omega) by chi = 1 + 2*omega."""
-    return a - 2*b, 2*a - b
+def times_chi(a, b):
+    """Multiply (a + b*omega) by chi = 1 - omega."""
+    return a + b, 2*b - a
 
 
 #class to simplify, add, multiply individual ring elements
@@ -48,12 +45,13 @@ def times_chi(a,b):
 class Omega3:
     a: int
     b: int
-    f: int #element (a+bw)/(1-w)^f
+    f: int 
+    #element (a+bw)/(1-w)^f
 
     def reduce(self):
         a,b,f = self.a, self.b, self.f
         while f>0 and (a+b) % 3 == 0:
-            a, b = (2*b - a) // 3, (b - 2*a) // 3
+            a, b = (2*a - b) // 3, (a + b) // 3
             f -= 1
         return Omega3(a,b,f)
 
@@ -147,7 +145,7 @@ def X_gate(delta):
 
 Z = D_gate(0,1,2)
 
-H_PREFACTOR = Omega3(-1,0,1)
+H_PREFACTOR = Omega3(-1, -1, 1)
 
 def H_gate():
     """H = -1/chi * Vandermonde(w)"""
@@ -226,3 +224,7 @@ def Z_self_test():
     assert Z3 == IDENTITY, "wrong Z"
     print("passed")
 
+#stuff for T_D
+def to_key(M):
+    """Canonical hashable form of a matrix, for use as a T_D key."""
+    return tuple(tuple(row) for row in M)
