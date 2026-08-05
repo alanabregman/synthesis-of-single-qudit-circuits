@@ -1,5 +1,6 @@
 '''
- This file implements a qutrit norm solving algorithm for a ninth cyclotomic polynomial
+ This file enumerates lattice points in the given sphere using the Schnorr Euchner version
+ of Fincke Pohst enumeration outlined by Pujol and Stehle.
 
  Date 04/08/2026
  @author Alana Bregman
