@@ -71,8 +71,8 @@ def householder_search(theta: float, epsilon: float, c: float, T: bool):
                 norm = 3 ** f - v1_a0 ** 2 + v1_a0 * v1_a1 - v1_a1 ** 2 - v2_b0 ** 2 + v2_b0 * v2_b1 - v2_b1 ** 2  # 3^f - norms of v1 and v2
                 v3 = solve_norm(norm)
                 if v3 is not None:  # viable v3 with norm equal to norm variable exists
-                    v3_c0 = v3[0]
-                    v3_c1 = v3[1]
+                    v3_c0 = int(v3[0])
+                    v3_c1 = int(v3[1])
                     v3 = v3_c0 + v3_c1 * w
                     v = (1 / (chi ** f)) * np.array([v1, v2, v3])  # make our unit vector v
                     V = np.dot(X01, np.identity(3) - 2 * np.outer(v, np.conjugate(v)))  # make our approximate matrix V
@@ -88,8 +88,8 @@ def householder_search(theta: float, epsilon: float, c: float, T: bool):
 
                              [(v3_c0 * v1_a0 + v3_c1 * v1_a1, v1_a0 * v3_c1, v3_c0 * v1_a1),
                               (v3_c0 * v2_b0 + v3_c1 * v2_b1, v2_b0 * v3_c1, v3_c0 * v2_b1),
-                              (v3_c0 ** 2 + v3_c1 ** 2, v3_c1 * v3_c0, v3_c1 * v3_c0)]])
-                        identity_cof = np.zeros((3, 3, 3), dtype=int)
+                              (v3_c0 ** 2 + v3_c1 ** 2, v3_c1 * v3_c0, v3_c1 * v3_c0)]], dtype=object)
+                        identity_cof = np.zeros((3, 3, 3), dtype=object)
                         identity_cof[0, 0, 0] = 3 ** f
                         identity_cof[1, 1, 0] = 3 ** f
                         identity_cof[2, 2, 0] = 3 ** f
