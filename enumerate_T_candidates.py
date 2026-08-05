@@ -1,3 +1,11 @@
+'''
+ This file enumerates lattice points in the given sphere using the Schnorr Euchner version
+ of Fincke Pohst enumeration outlined by Pujol and Stehle.
+
+ Date 04/08/2026
+ @author Alana Bregman
+'''
+
 import math
 
 import numpy as np
@@ -114,7 +122,7 @@ def enumerate_T_candidates(B, theta, epsilon, f):
             x[i] = x[i] + ch_x[i]
 
 def check(x, B, theta, r1, r2, tol):
-    u = (1/math.sqrt(2))*np.array((math.cos(theta/2), math.sin(theta/2), -1, 0))
+    u = (1/math.sqrt(2))*np.array((math.cos(theta), math.sin(theta), -1, 0))
     y = np.asarray(B @ x, dtype=float)
     embed_1 = P1 @ y
     embed_2 = P2 @ y
