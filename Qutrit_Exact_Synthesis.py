@@ -711,6 +711,11 @@ class QutritExactSynthesizer:
 
         # Recall d_chi(M) = h(M) + 2 in qutrits, so removing the last H_i gives 3 -> 0
         while exponent > 0:
+            print(f"[DEBUG] exponent={exponent}, target={target_exponent}")
+            for factor in self.left_factors:
+                remainder = factor.inverse @ current
+                actual = remainder.chi_denominator_exponent()
+                print(f"  T^{factor.t_power} H'_{factor.h_prime_index}: remainder d_chi={actual}")
             # If at end, use finalize, else iterate with exponent - 1
             target_exponent = 0 if exponent == 3 else exponent - 1
 
@@ -813,14 +818,11 @@ def matrix_from_coefficients(
 # So far, approximate synthesis has (a + b*omega + c*omega^2 / 3^denominator_power
 # As omega = zeta_9^3, then omega^2 = zeta_9^6 = -zeta_9^3 - 1, so
 # that means we substitute = (a-c) + (b-c)*zeta_9^3
-def matrix_from_householder(V_cof: Sequence[Sequence[Sequence[float]]], denominator_power: int,
-                            *, tolerance: float = 1e-9) -> Matrix3:
+def matrix_from_householder(V_cof, denominator_power, *, tolerance: float = 1e-9):
     rows = []
     for i in range(3):
         row = []
         for j in range(3):
-
-            # Get coefficients of diagonal matrix and ensure it's an integer
             raw_coefficients = V_cof[i][j]
             rounded = tuple(
                 int(round(float(value)))
@@ -834,9 +836,19 @@ def matrix_from_householder(V_cof: Sequence[Sequence[Sequence[float]]], denomina
                         f"value {value!r} has too large a floating point error from {integer_value!r}."
                     )
 
-            a, b, c = rounded
+            if len(rounded) == 3:
+                # omega-based representation: a + b*omega + c*omega^2
+                a, b, c = rounded
+                coefficients = (a - c, 0, 0, b - c, 0, 0)
+            elif len(rounded) == 6:
+                # already full zeta_9 coefficients (T=True branch)
+                coefficients = rounded
+            else:
+                raise ValueError(
+                    f"V_cof[{i}][{j}] has {len(rounded)} coefficients; "
+                    "expected 3 (omega-basis) or 6 (zeta_9-basis)."
+                )
 
-            coefficients = (a-c, 0, 0, b-c, 0, 0)
             row.append((coefficients, denominator_power))
         rows.append(row)
     return matrix_from_coefficients(rows)
