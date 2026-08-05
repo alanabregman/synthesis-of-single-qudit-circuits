@@ -1,3 +1,9 @@
+'''
+ This file implements a qutrit norm solving algorithm for a ninth cyclotomic polynomial
+
+ Date 04/08/2026
+ @author Alana Bregman
+'''
 from sage.all import CyclotomicField, Integer, ZZ
 
 K = CyclotomicField(9)
