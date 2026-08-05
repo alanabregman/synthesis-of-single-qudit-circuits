@@ -1,6 +1,5 @@
 '''
- This file enumerates lattice points in the given sphere using the Schnorr Euchner version
- of Fincke Pohst enumeration outlined by Pujol and Stehle.
+ This file solves the norm equation using Sage Math functions.
 
  Date 04/08/2026
  @author Alana Bregman
