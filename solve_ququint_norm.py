@@ -25,7 +25,10 @@ def solve_ququint_norm(norm_K):
     if norm_F == 0:
         return K(0)
 
-    solvable, candidate = norm_F.is_norm(K,element=True,)
+     try:
+        solvable, candidate = norm_F.is_norm(K,element=True,)
+    except (ValueError, TypeError, NotImplementedError):
+        return None
 
     if not solvable:
         return None
