@@ -711,11 +711,6 @@ class QutritExactSynthesizer:
 
         # Recall d_chi(M) = h(M) + 2 in qutrits, so removing the last H_i gives 3 -> 0
         while exponent > 0:
-            print(f"[DEBUG] exponent={exponent}, target={target_exponent}")
-            for factor in self.left_factors:
-                remainder = factor.inverse @ current
-                actual = remainder.chi_denominator_exponent()
-                print(f"  T^{factor.t_power} H'_{factor.h_prime_index}: remainder d_chi={actual}")
             # If at end, use finalize, else iterate with exponent - 1
             target_exponent = 0 if exponent == 3 else exponent - 1
 
@@ -777,7 +772,7 @@ class QutritExactSynthesizer:
         return result
 
 # Makes lookup tables only once
-DEFAULT_SYNTHESIZER = QutritExactSynthesizer()
+Exact_Synthesizer = QutritExactSynthesizer()
 
 # Multiply gate sequence left -> right
 def evaluate_tokens(tokens: Iterable[str]) -> Matrix3:
@@ -818,11 +813,14 @@ def matrix_from_coefficients(
 # So far, approximate synthesis has (a + b*omega + c*omega^2 / 3^denominator_power
 # As omega = zeta_9^3, then omega^2 = zeta_9^6 = -zeta_9^3 - 1, so
 # that means we substitute = (a-c) + (b-c)*zeta_9^3
-def matrix_from_householder(V_cof, denominator_power, *, tolerance: float = 1e-9):
+def matrix_from_householder(V_cof: Sequence[Sequence[Sequence[float]]], denominator_power: int,
+                            *, tolerance: float = 1e-9) -> Matrix3:
     rows = []
     for i in range(3):
         row = []
         for j in range(3):
+
+            # Get coefficients of diagonal matrix and ensure it's an integer
             raw_coefficients = V_cof[i][j]
             rounded = tuple(
                 int(round(float(value)))
@@ -836,22 +834,13 @@ def matrix_from_householder(V_cof, denominator_power, *, tolerance: float = 1e-9
                         f"value {value!r} has too large a floating point error from {integer_value!r}."
                     )
 
-            if len(rounded) == 3:
-                # omega-based representation: a + b*omega + c*omega^2
-                a, b, c = rounded
-                coefficients = (a - c, 0, 0, b - c, 0, 0)
-            elif len(rounded) == 6:
-                # already full zeta_9 coefficients (T=True branch)
-                coefficients = rounded
-            else:
-                raise ValueError(
-                    f"V_cof[{i}][{j}] has {len(rounded)} coefficients; "
-                    "expected 3 (omega-basis) or 6 (zeta_9-basis)."
-                )
+            a, b, c = rounded
 
+            coefficients = (a-c, 0, 0, b-c, 0, 0)
             row.append((coefficients, denominator_power))
         rows.append(row)
     return matrix_from_coefficients(rows)
+
 
 # Look at (1) is zeta^6 formula correct, (2) is (1 + 2 omega)^2 = -3
 # (3) Is H, S, T unitary, (4) d_chi(H) = 3, (5) ???, (6) |mathcal(P)| = 54, |terminals| = 164
@@ -863,13 +852,13 @@ def _self_test() -> None:
 
     # Zeta9((1, 0, 0, 0, 0, 0), 1) = 1/3, and recall 3 = uchi^6, so d_chi(3) = 6
     assert Zeta9((1, 0, 0, 0, 0, 0), 1).chi_denominator_exponent() == 6
-    assert len(DEFAULT_SYNTHESIZER.p_elements) == 54
-    assert len(DEFAULT_SYNTHESIZER.terminals)  == 162
+    assert len(Exact_Synthesizer.p_elements) == 54
+    assert len(Exact_Synthesizer.terminals)  == 162
 
     # Validate Prakash et al., 2018 eqn (46)
     example_tokens = ("H'_2", "T", "H'_1", "T", "H'_2", "T^2")
     example = evaluate_tokens(example_tokens)
-    result  = DEFAULT_SYNTHESIZER.synthesize(example)
+    result  = Exact_Synthesizer.synthesize(example)
     assert result.reconstructed_matrix() == example
     assert result.t_count                == 3
 
@@ -881,7 +870,7 @@ def _self_test() -> None:
         ("T", "H", "S", "H", "T", "S", "H"),
     ):
         matrix      = evaluate_tokens(tokens)
-        synthesized = DEFAULT_SYNTHESIZER.synthesize(matrix)
+        synthesized = Exact_Synthesizer.synthesize(matrix)
         assert synthesized.reconstructed_matrix() == matrix
 
 # If I just run the file as is, just do the internal test above
