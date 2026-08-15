@@ -8,9 +8,9 @@ Weslee Nguyen - University of Arizona - nguyenw@arizona.edu
 
 # Overview
 
-The project involved the development of three approximate-and-exact gate synthesis pipelines for single-qudit rotations in dimensions 3 (qutrits) and 5 (ququints), targeting the Clifford+R and Clifford+T gate sets. Each pipeline first performs an approximate synthesis step using a Householder reflection search over an appropriate cyclotomic integer ring lattice to approximate an arbitrary $R_z(\theta)$ rotation within error $\epsilon$, followed by an exact synthesis step decomposing the resulting reflection into a word over the chosen generators. 
+The project involved the development of three approximate-and-exact gate synthesis pipelines for single-qudit rotations in dimensions 3 (qutrits) and 5 (ququints), targeting the Clifford+R and Clifford+T gate sets. Each qutrit pipeline first performs an approximate synthesis algorithm using a Householder reflection search over an appropriate cyclotomic integer ring lattice to approximate an arbitrary $R_z(\theta)$ rotation within error $\epsilon$, followed by an exact synthesis algorithm decomposing the resulting reflection into a word over the chosen generators. The ququint exact synthesis algorithm is still in progress, but with it the ququint pipeline will do the same.
 
-For $(C+R)_3$, we implement and empirically validate an existing Householder search and decomposition algorithm[\1], confirming near-optimal logarithmic scaling of R-gate count with $1/\epsilon$. For $(C+T)_3$, we generalize the Householder search to a larger cyclotomic ring and pair it with a known exact synthesis algorithm[\2], introducing a projective search to characterize the underlying implementation obstructions group-theoretically. For $(C+T)_5$, we generalize the approximate search to ququints and give a new proof establishing the uniqueness, T-optimality, and $\mathcal{O}(h(V))$ exact synthesis algorithm for the $(C+T)_5$ normal form.
+For $(C+R)_3$, we implement and empirically validate an existing Householder search algorithm and decomposition algorithm[\1], confirming near-optimal logarithmic scaling of R-gate count with $1/\epsilon$. For $(C+T)_3$, we generalize the Householder search algorithm to a larger cyclotomic ring and pair it with a known exact synthesis algorithm[\2], introducing a projective search to characterize the underlying implementation obstructions group-theoretically. For $(C+T)_5$, we generalize the Householder approximate search algorithm to ququints and give a new proof establishing the uniqueness and T-optimality of the normal form used in the ququint generalization of the  $(C+T)_3$ exact synthesis algorithm.
 
 This repository is organized into three folders, each containing the code for one pipeline. The project was completed collaboratively, but for documentation purposes, each file includes the specific authors who worked on the code. For questions about specific implementations, please contact the author(s) by email, as listed above.
 
@@ -18,12 +18,12 @@ The rest of this README will explain what to expect from each folder and how to 
 
 # Qutrits-Pipeline1
 
-
+Our first pipeline gives the exact word decomposition of a $(C+R)_3$ which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error by implementing the algorithms described in Ref. [\1]. We also include test files and data collected from our tests.
 
 # Qutrits-Pipeline2
 
-
+Our second pipeline includes a working generalized Householder search algorithm which finds a matrix with entries in the ninth cyclotomic ring which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error, and a working implementation of Ref. [\2]'s exact synthesis algorithm, which decomposes a given gate in $(C+T)_3$ into words. If the output of the Householder search is in $(C+T)_3$, it can be fed into the exact synthesis algorithm to get an exact word decomposition, and if it is not in $(C+T)_3$ the exact synthesis will fail.
 
 # Ququints-Pipeline3
 
-
+Our third pipeline includes a working generalized Householder search algorithm which finds a matrix with entries in the fifth cyclotomic ring which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error. If the output of the Householder search is in $(C+T)_5$, it can be fed into the exact synthesis algorithm to get an exact word decomposition, and if it is not in $(C+T)_5$ the exact synthesis will fail. We are in the process of writing up the ququint exact synthesis algorithm.
