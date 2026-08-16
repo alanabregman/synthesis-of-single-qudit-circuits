@@ -1,6 +1,6 @@
 '''
  This file implements the qutrit Householder Search algorithm given theta, epsilon error, and c
- defined by Gustafson et. al. (2025). It returns a matrix that approximates the rotation matrix defined by theta within epsilon
+ defined by Gustafson et al. (2025). It returns a matrix that approximates the rotation matrix defined by theta within epsilon
  error, taking into account the contraction factor c.
 '''
 
@@ -20,7 +20,7 @@ def householder_search_qutrit_R(theta: float, epsilon: float, c: float):
     if epsilon <= 0:
         raise ValueError("Epsilon must be positive.")
     Rz = np.array([[np.exp((-1j)*theta/2), 0, 0], [0, np.exp((1j)*theta/2), 0], [0, 0, 1]])
-    eps_prime = epsilon/(2*math.sqrt(2)*c) # consider contraction factor and epsilon' derived by Gustafson et. al. (2025)
+    eps_prime = epsilon/(2*math.sqrt(2)*c) # consider contraction factor and epsilon' derived by Gustafson et al. (2025)
     f = 0
     # gamma = math.pow(-1, math.ceil(f/2))*(chi**(f%2)), but we won't actually divide by it due to floating point error
     while True:
