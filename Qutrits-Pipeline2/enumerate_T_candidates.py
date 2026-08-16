@@ -1,16 +1,19 @@
 '''
- This file enumerates lattice points in the given sphere using the Schnorr Euchner version
- of Fincke Pohst enumeration outlined by Pujol and Stehle.
+Enumerates qutrit Clifford+T Householder-search lattice points using the
+Schnorr-Euchner variant of Kannan-Fincke-Pohst enumeration described by Pujol and Stehlé (2008).
 
- Date 04/08/2026
- @author Alana Bregman
+The search is conducted in the 12-dimensional real Minkowski embedding lattice of pairs of elements
+of the ninth cyclotomic ring under Householder hyperplane and norm bounds.
 '''
 
 import math
 
 import numpy as np
 from fpylll import IntegerMatrix, LLL
+from lattice_helpers import reduced_minkowski_basis, gram_schmidt_coef
 
+# Projection matrices selecting the first, second, and third embedding blocks
+# from the 12-dimensional Minkowski lattice vector
 P1 = np.array([[1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
                [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
                [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
@@ -26,53 +29,10 @@ P3 = np.array([[0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]])
 
-
-def reduced_minkowski_basis(B, scale=10**12):
-    dim = B.shape[1]
-
-    # convert the basis columns to rows
-    int_rows = np.rint(scale * B.T).astype(object)
-
-    basis = IntegerMatrix(dim, dim)
-    transform = IntegerMatrix.identity(dim)
-
-    for i in range(dim):
-        for j in range(dim):
-            basis[i, j] = int(int_rows[i, j])
-
-    LLL.reduction(basis,U=transform)
-
-    U_row = np.empty((dim, dim), dtype=object)
-
-    for i in range(dim):
-        for j in range(dim):
-            U_row[i, j] = int(transform[i, j])
-
-    # Convert row-basis transformation back to column-basis
-    U_column = U_row.T
-
-    B_reduced = B @ U_column
-
-    return B_reduced, U_column
-
-def gram_schmidt_coef(B_reduced):
-    mu = np.zeros((len(B_reduced), len(B_reduced[0])))
-    r = np.zeros((len(B_reduced)))
-    b_star = np.zeros((len(B_reduced), len(B_reduced)))
-
-    for i in range(len(B_reduced)):
-        proj = np.zeros(len(B_reduced))
-        for j in range(i):
-            mu[i][j] = np.dot(B_reduced[:,i], b_star[:,j])/r[j]
-            proj += mu[i][j]*b_star[:,j]
-        b_star[:,i] = B_reduced[:,i] - proj
-        r[i] = np.dot(b_star[:,i], b_star[:,i])
-
-    return mu, r, b_star
-
-def enumerate_T_candidates(B, theta, epsilon, f):
+def enumerate_qutrit_T_candidates(B, theta, epsilon, f):
     B_reduced, U_column = reduced_minkowski_basis(B)
     mu, r, b_star = gram_schmidt_coef(B_reduced)
+    # State variables for Schnorr-Euchner zig-zag enumeration
     x = np.array((1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
     ch_x = np.array((1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))
     ch_2_x = np.array((1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1))
@@ -91,13 +51,14 @@ def enumerate_T_candidates(B, theta, epsilon, f):
         l[i] = l[i+1] + (y[i]**2)*r[i]
         if l[i] <= A + tol and i == 0:
             x_orig = U_column@x.copy()
-            if check(x_orig, B, theta, r1, r2, tol):
+            if check(x_orig, B, theta, r1, r2, tol): # satisfies all Householder and embedding norm bounds
                 yield x_orig
             ch_2_x[i] *= -1
             ch_x[i] = -ch_x[i] + ch_2_x[i]
             x[i] = x[i] + ch_x[i]
         elif l[i] <= A + tol and i > 0:
-            if branch_satisfies_y3_y4_bounds(i, A, l, b_star, n, r1, r2, tol):
+            if branch_satisfies_y3_y4_bounds(i, A, l, b_star, n, r1, r2, tol):  # descend to the next
+                # coordinate if this branch can still satisfy the additional y3 and y4 pruning bounds
                 i -= 1
                 c[i] = -sum(x[j] * mu[j, i] for j in range(i + 1, 12))
                 x[i] = round(c[i])
@@ -106,22 +67,23 @@ def enumerate_T_candidates(B, theta, epsilon, f):
                     ch_2_x[i] = 1
                 else:
                     ch_2_x[i] = -1
-            else:
+            else:  # prune this branch and advance to the next Schnorr-Euchner candidate
                 if i < 11:
                     i += 1
                 ch_2_x[i] *= -1
                 ch_x[i] = -ch_x[i] + ch_2_x[i]
                 x[i] = x[i] + ch_x[i]
-        elif l[i] > A + tol and i==11:
+        elif l[i] > A + tol and i==11: # enumeration is complete
             return
-        else:
+        else: # prune this branch and advance to the next Schnorr-Euchner candidate
             if i < 11:
                 i += 1
             ch_2_x[i] *= -1
             ch_x[i] = -ch_x[i] + ch_2_x[i]
             x[i] = x[i] + ch_x[i]
 
-def check(x, B, theta, r1, r2, tol):
+def check(x, B, theta, r1, r2, tol): # verify the per-embedding norm bounds and the
+    # embedding 1 hyperplane bound
     u = (1/math.sqrt(2))*np.array((math.cos(theta), math.sin(theta), -1, 0))
     y = np.asarray(B @ x, dtype=float)
     embed_1 = P1 @ y
@@ -133,30 +95,43 @@ def check(x, B, theta, r1, r2, tol):
         return False
     return True
 
-def branch_satisfies_y3_y4_bounds(i, A, l, b_star, n, r1, r2, tol):
+def branch_satisfies_y3_y4_bounds(i, A, l, b_star, n, r1, r2, tol): # check that it is possible for points in this
+    # branch to satisfy the y3 and y4 bounds
     if A - l[i] < - tol:
         return False
 
-    remaining = math.sqrt(max(A - l[i], 0.0))
+    remaining = math.sqrt(max(A - l[i], 0.0)) # max norm available to the unfixed entries
 
+    # contribution to the lattice vector from entries already fixed
+    # at the current branch level
     fixed = np.zeros(12)
     for j in range(i, 12):
         fixed += n[j] * b_star[:, j]
 
+    # fixed components of y3 and y4 in this branch
     fixed_embed_1 = P1 @ fixed
     fixed_y3 = fixed_embed_1[2]
     fixed_y4 = fixed_embed_1[3]
+
+    # from the Householder bounds, |y4| <= sqrt(r2^2 - r1^2).
     bound = math.sqrt(max(r2**2 - r1**2, 0.0))
 
+    # intersect the y4 values reachable from this branch with the
+    # Householder bound interval [-bound, bound].
     y4_lower = max(fixed_y4 - remaining, -bound)
     y4_upper = min(fixed_y4 + remaining, bound)
-    if y4_lower > y4_upper + tol:
+
+    if y4_lower > y4_upper + tol: # not possible to end up with y4 within necessary bound
         return False
     if y4_lower <= 0.0 <= y4_upper:
         minimum_abs_y4 = 0.0
     else:
+        # choose the smallest achievable |y4|, so we have the largest
+        # possible range for y3
         minimum_abs_y4 = min(abs(y4_lower), abs(y4_upper),)
 
+    # given the smallest achievable y4, determine the remaining allowable
+    # contribution from y3
     y3_radicand = bound**2 - minimum_abs_y4**2
     if y3_radicand < -tol:
         return False
@@ -164,6 +139,7 @@ def branch_satisfies_y3_y4_bounds(i, A, l, b_star, n, r1, r2, tol):
     root = math.sqrt(max(y3_radicand, 0.0))
     y3_lower = (-r1 - root)/math.sqrt(2)
     y3_upper = (-r1 + root)/math.sqrt(2)
+    # not possible to end up with y3 within necessary bound
     if (fixed_y3 + remaining < y3_lower - tol or fixed_y3 - remaining > y3_upper + tol):
         return False
 
