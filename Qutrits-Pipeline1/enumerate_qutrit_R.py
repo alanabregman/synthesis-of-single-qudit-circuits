@@ -1,6 +1,6 @@
 '''
  This file implements the method of lattice point enumeration for a given theta, epsilon error, and f
- defined by Gustafson et. al. (2025). Geometrically, it yields lattice points inside a hypersphere and above a hyperplane defined by the given 
+ defined by Gustafson et al. (2025). Geometrically, it yields lattice points inside a hypersphere and above a hyperplane defined by the given 
  theta, epsilon, and f parameters.
 '''
 
@@ -40,7 +40,7 @@ def enumerate_qutrit_R_candidates(theta, epsilon, f: int):
                     continue
                 rad3 = max(rad3, 0)
                 if math.cos(theta) > TOL:
-                    p1 = 0.5 * math.ceil(2 * max(-1*math.sqrt(rad3), (lam1-math.sqrt(3)*q1*math.sin(theta))/math.cos(theta))) - TOL # depends on q1
+                    p1 = 0.5 * math.ceil(2 * max(-1*math.sqrt(rad3), (lam1-math.sqrt(3)*q1*math.sin(theta))/math.cos(theta)) - TOL) # depends on q1
                     while p1 <= 0.5*math.floor(2*(math.sqrt(rad3)) + TOL):
                         # Check if pi+qi are integers within floating point error
                         if math.isclose(p1 + q1, round(p1 + q1), abs_tol=1e-10) and math.isclose(p2 + q2, round(p2 + q2), abs_tol=1e-10):
@@ -55,8 +55,8 @@ def enumerate_qutrit_R_candidates(theta, epsilon, f: int):
                         p1 += 1/2
                 else: # cos = 0, cannot divide by 0, inequality doesn't depend on p1, so all p1 within norm range work or none work
                     if math.sqrt(3)*q1*math.sin(theta) >= lam1 - TOL: # dictates whether all p1 or no p1 work
-                        p1 = 0.5 * math.ceil(-2*math.sqrt(rad3)) - TOL
-                        while p1 <= 0.5*math.floor(2*math.sqrt(rad3)) + TOL:
+                        p1 = 0.5 * math.ceil(-2*math.sqrt(rad3)- TOL) 
+                        while p1 <= 0.5*math.floor(2*math.sqrt(rad3) + TOL):
                             if math.isclose(p1 + q1, round(p1 + q1), abs_tol=1e-10) and math.isclose(p2 + q2, round(p2 + q2), abs_tol=1e-10):
                                 yield [p1, q1, p2, q2]
                             p1 += 1 / 2
@@ -64,4 +64,3 @@ def enumerate_qutrit_R_candidates(theta, epsilon, f: int):
             p2 += 1/2
         q2 += 1/2
     return
-    return candidates
