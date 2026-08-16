@@ -1,6 +1,6 @@
 '''
  This file implements the qutrit norm solving algorithm to find a desired norm in the third cyclotomic ring
- which was defined by Gustafson et. al. (2025).
+ which was defined by Gustafson et al. (2025).
  It returns the Eisenstein integer which has the input norm, if it exists.
 '''
 
@@ -11,7 +11,7 @@ def solve_qutrit_R_norm(norm):
     if norm < 0:
         return None
     q = 0
-    while q <= 0.5*math.floor(2*math.sqrt(norm/3)): # search within bounds derived in Gustafson et. al. (2025)
+    while q <= 0.5*math.floor(2*math.sqrt(norm/3)): # search within bounds derived in Gustafson et al. (2025)
         rad = norm - 3*q**2
         if rad < -1e-12: # make sure the radicand isn't negative, within floating point error
             q += 1/2
