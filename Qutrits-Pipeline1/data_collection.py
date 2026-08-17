@@ -1,5 +1,5 @@
 import qutrit_exact_synthesisR as qr
-import householder_search as hs
+import householder_search_qutrit_R as hs
 import instantiations as ins
 import numpy as np
 import random
