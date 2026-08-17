@@ -1,36 +1,26 @@
 '''
- This file implements a qutrit norm solving algorithm for a ninth cyclotomic polynomial
-
- Date 05/08/2026
- @author Alana Bregman
+ This file implements a ququint norm solving algorithm to find a
+ polynomial in the fifth cyclotomic ring with desired norm using SageMath functions.
 '''
 
-from sage.all import CyclotomicField, Integer, ZZ
-from enumerate_ququint_candidates import reduced_minkowski_basis, gram_schmidt_coef
-import numpy as np
+from sage.all import CyclotomicField
 
 K = CyclotomicField(5)
-zeta = K.gen()
-
 F, F_to_K = K.maximal_totally_real_subfield()
 
 # Solves for possible v5 in the fifth cyclotomic ring with given norm
-def solve_ququint_norm(norm_K):
+def solve_ququint_T_norm(norm_K):
 
     if norm_K!= norm_K.conjugate():
         raise ArithmeticError("Residual is not in the real subfield")
 
     norm_F = F_to_K.preimage(norm_K)
-
     if norm_F == 0:
         return K(0)
 
-    try:
-        solvable, candidate = norm_F.is_norm(K,element=True,)
-    except (ValueError, TypeError, NotImplementedError):
-        return None
-
-    if not solvable:
+    solvable, candidate = norm_F.is_norm(K,element=True) # there is a polynomial with the desired norm
+    
+    if not solvable: # there is no polynomial with the desired norm
         return None
 
     v5 = K(candidate)
