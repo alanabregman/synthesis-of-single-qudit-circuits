@@ -128,7 +128,7 @@ def branch_satisfies_y3_y4_bounds(P1, i, A, l, b_star, n, r1, r2, tol):
     else:
         # choose the smallest achievable |y4|, so we have the largest
         # possible range for y3
-        minimum_abs_y4 = min(abs(y4_lower), abs(y4_upper),)
+        minimum_abs_y4 = min(abs(y4_lower), abs(y4_upper))
 
     # given the smallest achievable y4, determine the remaining allowable
     # contribution from y3
