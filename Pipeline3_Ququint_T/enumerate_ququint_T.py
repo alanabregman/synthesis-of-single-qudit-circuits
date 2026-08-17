@@ -8,16 +8,17 @@ import math
 from lattice_helpers import reduced_minkowski_basis, gram_schmidt_coef
 import numpy as np
 
-"""
-    Enumerate candidate coefficient vectors within a hypersphere obtained from norm bounds.
-
+def enumerate_ququint_T_candidates(B, A, P1, P2, initial, embed_1_bound, embed_2_bound, theta = None, epsilon = None, f = None):
+    """ Enumerate candidate coefficient vectors within given bounds.
+    
     If initial=True, enumerate (v1, v2) candidates and enforce the Householder bound on 
-    the first embedding.
+    the first embedding and the per-embedding norm bounds.
 
     If initial=False, enumerate (v3, v4) candidates, enforcing only the supplied norm bounds 
     on the two embeddings.
-"""
-def enumerate_ququint_T_candidates(B, A, P1, P2, initial, embed_1_bound, embed_2_bound, theta = None, epsilon = None, f = None):
+    
+    Yield valid candidate pairs as they are checked.
+    """
     if embed_1_bound is None or embed_2_bound is None:
         raise ValueError("Embedding norm bounds are required.")
     if initial and (theta is None or epsilon is None or f is None):
@@ -79,9 +80,11 @@ def enumerate_ququint_T_candidates(B, A, P1, P2, initial, embed_1_bound, embed_2
             ch_x[i] = -ch_x[i] + ch_2_x[i]
             x[i] = x[i] + ch_x[i]
 
-# Checks individual norm bounds for both v1, v2 and v3, v4 cases, and additionally
-# checks Householder bound for the v1, v2 case
 def check(P1, P2, x, B, theta, embed_1_bound, embed_2_bound, tol, r1 = None):
+    """ Checks if the candidate pair encoded by x satisfies
+    per-embedding norm bounds for both (v1, v2) and (v3, v4) cases, and additionally
+    checks if it satisfies the Householder bound for the (v1, v2) case.
+    """
     y = np.asarray(B @ x, dtype=float)
     embed_1 = P1 @ y
     embed_2 = P2 @ y
@@ -93,14 +96,13 @@ def check(P1, P2, x, B, theta, embed_1_bound, embed_2_bound, tol, r1 = None):
             return False
     return True
 
-"""
-    Check whether a partial (v1, v2) branch can still satisfy the
+def branch_satisfies_y3_y4_bounds(P1, i, A, l, b_star, n, r1, r2, tol):
+    """ Check and return whether a partial (v1, v2) branch can still satisfy the
     y3 and y4 bounds implied by the Householder constraint.
 
     This is a pruning test only: returning True does not guarantee that
     the branch contains a valid lattice point.
-"""
-def branch_satisfies_y3_y4_bounds(P1, i, A, l, b_star, n, r1, r2, tol):
+    """
     if A - l[i] < - tol:
         return False
     # max norm available to the unfixed entries
