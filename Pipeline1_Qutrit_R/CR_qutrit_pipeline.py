@@ -1,6 +1,6 @@
 """
 Pipeline for Qutrit Householder Search --> (C+R) Decomposition
-Given an epsilon, approximates Rz(theta) for randomly generated theta values using Householder Reflection search, then decomposes approximation into (C+R) word.
+Given an epsilon, approximates Rz(theta) for randomly generated theta values using Householder reflection search, then decomposes approximation into (C+R) word.
 Returns a csv file with all magnitudes of epsilon and resulting data for each decomposition: theta, epsilon, synthesis error, word decomposition, R gate count, and status/failure_reason for any case that timed out or hit a decomposition error, so a single bad case can never lose the whole overnight run.
 """
 
