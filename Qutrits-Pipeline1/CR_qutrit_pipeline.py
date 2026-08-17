@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
-from householder_search import householder_search
+from householder_search_qutrit_R import householder_search_qutrit_R
 
 EPSILONS = (1.0, 0.1, 0.01, 0.001, 0.0001, 0.00001, 0.000001, 0.0000001, 0.00000001, 0.000000001)
 GRID_SIZE = 4
@@ -33,7 +33,7 @@ RANDOM_SEED = 9713448162
 def _run_search(output_queue, theta, epsilon, c):
     try:
         output_queue.put(
-            ("result", householder_search(theta, epsilon, c))
+            ("result", householder_search_qutrit_R(theta, epsilon, c))
         )
     except Exception:
         import traceback
