@@ -95,8 +95,14 @@ def check(x, B, theta, r1, r2, tol): # verify the per-embedding norm bounds and 
         return False
     return True
 
-def branch_satisfies_y3_y4_bounds(i, A, l, b_star, n, r1, r2, tol): # check that it is possible for points in this
-    # branch to satisfy the y3 and y4 bounds
+"""
+    Check whether a partial (v1, v2) branch can still satisfy the
+    y3 and y4 bounds implied by the Householder bound.
+
+    This is a pruning test only: returning True does not guarantee that
+    the branch contains a valid lattice point.
+"""
+def branch_satisfies_y3_y4_bounds(i, A, l, b_star, n, r1, r2, tol):
     if A - l[i] < - tol:
         return False
 
