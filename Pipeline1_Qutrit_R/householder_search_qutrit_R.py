@@ -15,6 +15,13 @@ OMEGA = np.exp(2*((math.pi*(1j))/3))
 X01 = np.array([[0,1,0], [1,0,0], [0,0,1]],  dtype=complex)
 
 def householder_search_qutrit_R(theta: float, epsilon: float, c: float):
+    """
+    :param theta: angle of the rotation matrix we approximate
+    :param epsilon: error value, epsilon > 0
+    :param c: contraction factor, 0 < c <= 1, c < 1 -> enlarge search space
+    :return: a matrix approximating R(theta) within epsilon error, with all entries in the
+    third cyclotomic field K localized by CHI
+    """
     if not 0 < c <= 1:
         raise ValueError("c must satisfy 0 < c <= 1.")
     if epsilon <= 0:
@@ -36,8 +43,14 @@ def householder_search_qutrit_R(theta: float, epsilon: float, c: float):
                 v2_b0 = sign * x[2]
                 v2_b1 = sign * x[3]
             elif ((x[0] + x[1]) % 3 == 0 and (
-                    x[2] + x[3]) % 3 == 0):  # a0+a1 = 0 mod 3 means divisible by gamma = chi
-                # below is equivalent to dividing by gamma, but without possible floating point errors
+                    x[2] + x[3]) % 3 == 0):   # means divisible by gamma = chi
+                ''' The above check for divisibility by chi was derived using modular arithmetic. 
+                When f is odd, gamma = sign*chi, so the y coordinates represent coefficients of 
+                v_i' = sign*chi * v_i. Expressing v_i'/chi in the cyclotomic-integer basis gives 
+                coefficients whose numerators are the expressions checked above. These must
+                all be divisible by 3 for v_i'/chi = sign*v_i to remain in the third cyclotomic ring.
+                The integer divisions by 3 below then give the sign*v_i/chi coefficients.
+                 '''
                 v1_a0 = sign * (2 * x[1] - x[0]) // 3
                 v1_a1 = sign * (x[1] - 2 * x[0]) // 3
                 v2_b0 = sign * (2 * x[3] - x[2]) // 3

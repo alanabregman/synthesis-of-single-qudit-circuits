@@ -9,7 +9,9 @@ import math
 TOL = 1e-12  # used to check if a radicand is actually negative or there's just floating point error
 
 def enumerate_qutrit_R_candidates(theta, epsilon, f: int):
-    # define variables
+    """ Enumerate candidate coefficient vectors within bounds defined by given parameters.
+    Yield valid candidate pairs as they are checked.
+    """
     r1 = 3**(math.ceil(f/2))*(1-(epsilon**2)/2)
     r2 = 3**math.ceil(f/2)
     # our first bound is on q2; this doesn't depend on other p and q values

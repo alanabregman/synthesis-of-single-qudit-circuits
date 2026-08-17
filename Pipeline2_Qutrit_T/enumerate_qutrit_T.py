@@ -30,6 +30,9 @@ P3 = np.array([[0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]])
 
 def enumerate_qutrit_T_candidates(B, theta, epsilon, f):
+    """ Enumerate candidate coefficient vectors within given bounds.
+    Yield valid candidate pairs as they are checked.
+    """
     B_reduced, U_column = reduced_minkowski_basis(B)
     mu, r, b_star = gram_schmidt_coef(B_reduced)
     # State variables for Schnorr-Euchner zig-zag enumeration
@@ -82,8 +85,10 @@ def enumerate_qutrit_T_candidates(B, theta, epsilon, f):
             ch_x[i] = -ch_x[i] + ch_2_x[i]
             x[i] = x[i] + ch_x[i]
 
-def check(x, B, theta, r1, r2, tol): # verify the per-embedding norm bounds and the
-    # embedding 1 hyperplane bound
+def check(x, B, theta, r1, r2, tol):
+    """ Checks if the candidate pair encoded by x satisfies
+    per-embedding norm bounds and the Householder bound on embedding 1.
+    """
     u = (1/math.sqrt(2))*np.array((math.cos(theta), math.sin(theta), -1, 0))
     y = np.asarray(B @ x, dtype=float)
     embed_1 = P1 @ y
@@ -95,14 +100,13 @@ def check(x, B, theta, r1, r2, tol): # verify the per-embedding norm bounds and 
         return False
     return True
 
-"""
-    Check whether a partial (v1, v2) branch can still satisfy the
+def branch_satisfies_y3_y4_bounds(i, A, l, b_star, n, r1, r2, tol):
+    """ Check and return whether the given partial branch can still satisfy the
     y3 and y4 bounds implied by the Householder bound.
 
     This is a pruning test only: returning True does not guarantee that
     the branch contains a valid lattice point.
-"""
-def branch_satisfies_y3_y4_bounds(i, A, l, b_star, n, r1, r2, tol):
+    """
     if A - l[i] < - tol:
         return False
 

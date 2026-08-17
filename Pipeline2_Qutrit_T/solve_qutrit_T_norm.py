@@ -10,7 +10,10 @@ ZETA = K.gen()
 F, F_to_K = K.maximal_totally_real_subfield()
 
 def solve_qutrit_T_norm(v1, v2, f):
-
+    """
+    Solves for possible v3 in the ninth cyclotomic ring, K, with norm set by given v1, v2
+    :return: v3 in K with target norm, or None
+    """
     norm_K = 3**f - v1 * v1.conjugate() - v2 * v2.conjugate() # desired norm
     if norm_K!= norm_K.conjugate():
         raise ArithmeticError("Residual is not in the real subfield")

@@ -8,9 +8,12 @@ from sage.all import CyclotomicField
 K = CyclotomicField(5)
 F, F_to_K = K.maximal_totally_real_subfield()
 
-# Solves for possible v5 in the fifth cyclotomic ring with given norm
 def solve_ququint_T_norm(norm_K):
-
+    """
+    Solves for v5 in the fifth cyclotomic ring, K, with given norm
+    :param norm_K: target norm
+    :return: v5 in K with target norm, or None
+    """
     if norm_K!= norm_K.conjugate():
         raise ArithmeticError("Residual is not in the real subfield")
 

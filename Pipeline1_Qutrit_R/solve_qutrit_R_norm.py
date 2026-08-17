@@ -8,6 +8,11 @@ import math
 import numpy as np
 
 def solve_qutrit_R_norm(norm):
+    """
+    Solves for possible v3 in the third cyclotomic ring with given norm
+    :param norm: target norm
+    :return: v3 in the third cyclotomic ring with target norm, or None
+    """
     if norm < 0:
         return None
     q = 0

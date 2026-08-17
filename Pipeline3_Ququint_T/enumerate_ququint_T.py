@@ -98,7 +98,7 @@ def check(P1, P2, x, B, theta, embed_1_bound, embed_2_bound, tol, r1 = None):
 
 def branch_satisfies_y3_y4_bounds(P1, i, A, l, b_star, n, r1, r2, tol):
     """ Check and return whether a partial (v1, v2) branch can still satisfy the
-    y3 and y4 bounds implied by the Householder constraint.
+    y3 and y4 bounds implied by the Householder bound.
 
     This is a pruning test only: returning True does not guarantee that
     the branch contains a valid lattice point.

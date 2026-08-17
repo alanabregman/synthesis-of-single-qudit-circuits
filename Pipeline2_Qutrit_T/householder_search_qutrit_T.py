@@ -31,6 +31,13 @@ ZETA = K.gen()
 complex_field = ComplexField(100)
 
 def householder_search_qutrit_T(theta: float, epsilon: float, c: float):
+    """
+    :param theta: angle of the rotation matrix we approximate
+    :param epsilon: error value, epsilon > 0
+    :param c: contraction factor, 0 < c <= 1, c < 1 -> enlarge search space
+    :return: a matrix approximating R(theta) within epsilon error, with all entries in the 
+    ninth cyclotomic field K localized by CHI
+    """
     if not 0 < c <= 1:
         raise ValueError("c must satisfy 0 < c <= 1.")
     if epsilon <= 0:
@@ -50,7 +57,13 @@ def householder_search_qutrit_T(theta: float, epsilon: float, c: float):
             elif ((y[3] + y[0]) % 3 == 0 and (y[4] + y[1]) % 3 == 0 and (y[5] + y[2]) % 3 == 0
                   and (y[9] + y[6]) % 3 == 0 and (y[10] + y[7]) % 3 == 0 and (
                           y[11] + y[8]) % 3 == 0):  # means divisible by chi
-                # Divide exactly by chi in the cyclotomic-integer coefficient basis, avoiding floating point errors from division by sqrt(-3)
+                ''' The above check for divisibility by chi was derived using modular arithmetic. 
+                When f is odd, gamma = sign*chi, so the y coordinates represent coefficients of 
+                v_i' = sign*chi * v_i. Expressing v_i'/chi in the cyclotomic-integer basis gives 
+                coefficients whose numerators are the expressions checked above. These must
+                all be divisible by 3 for v_i'/chi = sign*v_i to remain in the ninth cyclotomic ring.
+                The integer divisions by 3 below then give the sign*v_i/chi coefficients.
+                '''
                 v1_coeff = [0] * 6
                 v2_coeff = [0] * 6
                 for i in range(3):

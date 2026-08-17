@@ -39,6 +39,13 @@ K = CyclotomicField(5)
 OMEGA = K.gen()
 
 def householder_search_ququint_T(theta: float, epsilon: float, c: float):
+    """
+    :param theta: angle of the rotation matrix we approximate
+    :param epsilon: error value, epsilon > 0
+    :param c: contraction factor, 0 < c <= 1, c < 1 -> enlarge search space
+    :return: a matrix approximating R(theta) within epsilon error, with all entries in the 
+    fifth cyclotomic field K localized by CHI
+    """
     if not 0 < c <= 1:
         raise ValueError("c must satisfy 0 < c <= 1.")
     if epsilon <= 0:
@@ -58,8 +65,14 @@ def householder_search_ququint_T(theta: float, epsilon: float, c: float):
             and (2*y[1] + y[2] - 2*y[0]) % 5 == 0 and (2*y[2] - y[3] - 2*y[0]) % 5 == 0
             and (2*y[5] - y[4] - 2*y[7]) % 5 == 0 and (2*y[6] + y[5] - 2*y[7]) % 5 == 0
             and (2*y[5] + y[6] - 2*y[4]) % 5 == 0 and (2*y[6] - y[7] - 2*y[4]) % 5 == 0):  # means divisible by chi
-                #  divide exactly by chi in the cyclotomic-integer coefficient basis,
-                # avoiding numerical division by sqrt(5)
+                '''
+                The above check for divisibility by chi was derived using modular arithmetic. 
+                When f is odd, gamma = chi, so the y coordinates represent coefficients of 
+                v_i' = chi * v_i. Expressing v_i'/chi in the cyclotomic-integer basis gives 
+                coefficients whose numerators are the expressions checked above. These must
+                all be divisible by 5 for v_i'/chi = v_i to remain in the fifth cyclotomic ring.
+                The integer divisions by 5 below then give the v_i/chi coefficients.
+                '''
                 v1_coeff = [0]*4
                 v2_coeff = [0]*4
                 v1_coeff[0] = (2 * y[1] - y[0] - 2 * y[3]) // 5
