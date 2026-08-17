@@ -23,7 +23,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
-from householder_search_T import householder_search
+from householder_search_qutrit_T import householder_search_qutrit_T
 
 # log10(1/epsilon) from 1 to 7 -> epsilon = 1e-1 ... 1e-7
 EPSILONS = (1.0, 0.1, 0.01)
@@ -44,7 +44,7 @@ RANDOM_SEED = 9713448162
 def _run_search(output_queue, theta, epsilon, c):
     try:
         output_queue.put(
-            ("result", householder_search(theta, epsilon, c, True))
+            ("result", householder_search_qutrit_T(theta, epsilon, c))
         )
     except Exception:
         import traceback
