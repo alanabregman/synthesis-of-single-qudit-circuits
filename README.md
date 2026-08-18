@@ -23,7 +23,7 @@ each component. For questions about specific implementations, please contact the
 - **Alana Bregman** — Householder search, lattice enumeration,
   and norm solving algorithms for each pipeline.
 - **Kumkum Nema** — $(C+R)_3$ exact synthesis algorithm, the $(C+T)_5$
-  Sawicki–Karnas test, and data analysis for N_T and N_R scaling.
+  Sawicki–Karnas test, and data analysis for $N_T$ and $N_R$ scaling.
 - **Weslee Nguyen** — $(C+T)_3$ exact synthesis algorithm and the $(C+T)_5$
   normal-form uniqueness proof.
 
