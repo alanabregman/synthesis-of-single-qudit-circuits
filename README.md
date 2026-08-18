@@ -65,6 +65,7 @@ The following lies in folder Pipeline3_Ququint_T:
 - The Householder Algorithm requires: (**1**) **enumerate_ququint_t.py**, (**2**) **lattice_helpers.py**, (**3**) **sawicki_karnas_test.py**, (**4**) **solve_ququint_t_norm.py**, and (**5**) **householder_search_ququint_t.py**
 
 # Known Limitations
+For $(C+T)_3$, because the Qutrit Householder set is empty, running CT_qutrit_pipeline.py should always fail, and the workaround Qutrit_Unified_T.py should always succeed. However, due to large runtime, there are some ceiling parameters that when hit, will cause the algorithm to preemptively fail to prevent excessive lagging that can be manually overwritten if one so chooses. That turns out to be when the stated epsilon is up to $10^{-3}$ with h-count of 15.
 
 # License
 
