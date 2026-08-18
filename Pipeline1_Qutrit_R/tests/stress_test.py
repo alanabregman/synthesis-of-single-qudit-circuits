@@ -1,3 +1,7 @@
+'''This file implements a round-trip decomposition stress-test on the (C+R) exact synthesis algorithm to verify ouputs match inputs.
+one can change input wordlength and call the function appropriately to verify instantiations are also correct'''
+
+
 from qutrit_r_exact_synthesis import decomposition
 from instantiations import Omega3
 from instantiations import (
