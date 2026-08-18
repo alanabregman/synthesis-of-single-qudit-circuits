@@ -1,4 +1,4 @@
-from qutrit_exact_synthesisR import decomposition
+from qutrit_r_exact_synthesis import decomposition
 from instantiations import Omega3
 from instantiations import (
     H, S, mult, mult2, topleft, f_of,

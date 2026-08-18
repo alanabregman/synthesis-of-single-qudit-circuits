@@ -21,7 +21,7 @@ import queue
 import numpy as np
 import pytest
 
-from householder_search_qutrit_R import householder_search_qutrit_R
+from householder_search_qutrit_r import householder_search_qutrit_r
 
 
 C = 0.35
@@ -166,7 +166,7 @@ def _search_worker(
         output_queue.put(
             (
                 "ok",
-                householder_search_qutrit_R(
+                householder_search_qutrit_r(
                     theta,
                     epsilon,
                     c,

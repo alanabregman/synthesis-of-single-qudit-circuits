@@ -9,7 +9,7 @@ K = CyclotomicField(9)
 ZETA = K.gen()
 F, F_to_K = K.maximal_totally_real_subfield()
 
-def solve_qutrit_T_norm(v1, v2, f):
+def solve_qutrit_t_norm(v1, v2, f):
     """
     Solves for possible v3 in the ninth cyclotomic ring, K, with norm set by given v1, v2
     :return: v3 in K with target norm, or None

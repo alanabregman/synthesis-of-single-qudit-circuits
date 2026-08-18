@@ -21,7 +21,7 @@ import queue
 import numpy as np
 import pytest
 
-from householder_search_qutrit_T import householder_search_qutrit_T
+from householder_search_qutrit_t import householder_search_qutrit_t
 
 C = 0.35
 CASE_TIMEOUT = int(os.environ.get("QUTRIT_T_CASE_TIMEOUT", "120"))
@@ -162,7 +162,7 @@ def _search_worker(
         output_queue.put(
             (
                 "ok",
-                householder_search_qutrit_T(
+                householder_search_qutrit_t(
                     theta,
                     epsilon,
                     c,

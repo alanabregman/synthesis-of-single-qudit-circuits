@@ -8,7 +8,7 @@ import math
 from lattice_helpers import reduced_minkowski_basis, gram_schmidt_coef
 import numpy as np
 
-def enumerate_ququint_T_candidates(B, A, P1, P2, initial, embed_1_bound, embed_2_bound, theta = None, epsilon = None, f = None):
+def enumerate_ququint_t_candidates(B, A, P1, P2, initial, embed_1_bound, embed_2_bound, theta = None, epsilon = None, f = None):
     """ Enumerate candidate coefficient vectors within given bounds.
     
     If initial=True, enumerate (v1, v2) candidates and enforce the Householder bound on 

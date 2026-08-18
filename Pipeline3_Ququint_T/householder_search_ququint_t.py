@@ -7,8 +7,8 @@ the rotation matrix defined by theta within epsilon error, taking into account t
 
 import math
 import numpy as np
-from enumerate_ququint_T import enumerate_ququint_T_candidates
-from solve_ququint_T_norm import solve_ququint_T_norm
+from enumerate_ququint_t import enumerate_ququint_t_candidates
+from solve_ququint_t_norm import solve_ququint_t_norm
 from sage.all import CyclotomicField, ComplexField, ZZ
 
 CHI = math.sqrt(5)
@@ -38,7 +38,7 @@ COMPLEX = ComplexField(100)
 K = CyclotomicField(5)
 OMEGA = K.gen()
 
-def householder_search_ququint_T(theta: float, epsilon: float, c: float):
+def householder_search_ququint_t(theta: float, epsilon: float, c: float):
     """
     :param theta: angle of the rotation matrix we approximate
     :param epsilon: error value, epsilon > 0
@@ -56,7 +56,7 @@ def householder_search_ququint_T(theta: float, epsilon: float, c: float):
     # gamma = CHI**(f%2), but we won't actually divide by it due to floating point error
     while True:
         r2 = 5 ** (math.ceil(f / 2))
-        for y in enumerate_ququint_T_candidates(B=B_T5, A=2 * r2 ** 2,P1=P1, P2=P2, initial= True, embed_1_bound=r2 ** 2, embed_2_bound=r2 ** 2, theta=theta / 2, epsilon=eps_prime, f=f):
+        for y in enumerate_ququint_t_candidates(B=B_T5, A=2 * r2 ** 2,P1=P1, P2=P2, initial= True, embed_1_bound=r2 ** 2, embed_2_bound=r2 ** 2, theta=theta / 2, epsilon=eps_prime, f=f):
             y = [int(value) for value in y]
             if f % 2 == 0:  # f even means gamma = 1, so dividing by gamma doesn't change anything
                 v1_coeff = [value for value in y[:4]]
@@ -110,14 +110,14 @@ def householder_search_ququint_T(theta: float, epsilon: float, c: float):
             rem_1 = max(rem_1, 0.0)
             rem_2 = max(rem_2, 0.0)
             # for each viable v1,2 pair we look at viable v3,4 and then for each viable v3,4 check if there is viable v5
-            for y34 in enumerate_ququint_T_candidates(B=B_T5, A=rem_1 + rem_2, P1=P1, P2=P2, initial =False, embed_1_bound=rem_1, embed_2_bound=rem_2):
+            for y34 in enumerate_ququint_t_candidates(B=B_T5, A=rem_1 + rem_2, P1=P1, P2=P2, initial =False, embed_1_bound=rem_1, embed_2_bound=rem_2):
                 y34 = [int(value) for value in y34]
                 v3_coeff = [value for value in y34[:4]]
                 v4_coeff = [value for value in y34[4:8]]
                 v3_sage = sum(ZZ(v3_coeff[k]) * OMEGA ** k for k in range(4))
                 v4_sage = sum(ZZ(v4_coeff[k]) * OMEGA ** k for k in range(4))
                 norm = remaining - v3_sage * v3_sage.conjugate() - v4_sage * v4_sage.conjugate()
-                v5_sage = solve_ququint_T_norm(norm)
+                v5_sage = solve_ququint_t_norm(norm)
                 if v5_sage is None: # viable v5 does not exist for these v1,2,3,4
                     continue
                 if (v1_sage * v1_sage.conjugate() + v2_sage * v2_sage.conjugate() + v3_sage * v3_sage.conjugate()

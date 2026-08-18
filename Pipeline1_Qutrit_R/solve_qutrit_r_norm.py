@@ -7,7 +7,7 @@
 import math
 import numpy as np
 
-def solve_qutrit_R_norm(norm):
+def solve_qutrit_r_norm(norm):
     """
     Solves for possible v3 in the third cyclotomic ring with given norm
     :param norm: target norm

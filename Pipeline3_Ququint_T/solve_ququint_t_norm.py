@@ -8,7 +8,7 @@ from sage.all import CyclotomicField
 K = CyclotomicField(5)
 F, F_to_K = K.maximal_totally_real_subfield()
 
-def solve_ququint_T_norm(norm_K):
+def solve_ququint_t_norm(norm_K):
     """
     Solves for v5 in the fifth cyclotomic ring, K, with given norm
     :param norm_K: target norm

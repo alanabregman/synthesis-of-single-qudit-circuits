@@ -7,8 +7,8 @@ the rotation matrix defined by theta within epsilon error, taking into account t
 
 import math
 import numpy as np
-from enumerate_qutrit_T import enumerate_qutrit_T_candidates
-from solve_qutrit_T_norm import solve_qutrit_T_norm
+from enumerate_qutrit_t import enumerate_qutrit_t_candidates
+from solve_qutrit_t_norm import solve_qutrit_t_norm
 from sage.all import CyclotomicField, ComplexField, ZZ
 
 CHI = 1j*math.sqrt(3)
@@ -30,7 +30,7 @@ K = CyclotomicField(9)
 ZETA = K.gen()
 complex_field = ComplexField(100)
 
-def householder_search_qutrit_T(theta: float, epsilon: float, c: float):
+def householder_search_qutrit_t(theta: float, epsilon: float, c: float):
     """
     :param theta: angle of the rotation matrix we approximate
     :param epsilon: error value, epsilon > 0
@@ -48,7 +48,7 @@ def householder_search_qutrit_T(theta: float, epsilon: float, c: float):
     # gamma = math.pow(-1, math.ceil(f/2))*(chi**(f%2)), but we won't actually divide by it due to floating point error
     while True:
         sign = ((-1) ** math.ceil(f / 2))
-        candidates = enumerate_qutrit_T_candidates(B_T3, theta / 2, eps_prime, f)
+        candidates = enumerate_qutrit_t_candidates(B_T3, theta / 2, eps_prime, f)
         for y in candidates:
             y = [int(value) for value in y]
             if f % 2 == 0:  # f even means gamma = -1 or 1, so only the sign changes when dividing by gamma
@@ -77,7 +77,7 @@ def householder_search_qutrit_T(theta: float, epsilon: float, c: float):
             # construct v1 and v2 exactly in the ninth cyclotomic integer ring using Sage
             v1_sage = sum(ZZ(v1_coeff[k]) * ZETA ** k for k in range(6))
             v2_sage = sum(ZZ(v2_coeff[k]) * ZETA ** k for k in range(6))
-            v3_sage = solve_qutrit_T_norm(v1_sage, v2_sage, f)
+            v3_sage = solve_qutrit_t_norm(v1_sage, v2_sage, f)
             if v3_sage is None: # no v3 with the required norm exists
                 continue
             # double check total norm is correct

@@ -6,15 +6,15 @@
 
 import math
 import numpy as np
-from enumerate_qutrit_R import enumerate_qutrit_R_candidates
-from solve_qutrit_R_norm import solve_qutrit_R_norm
+from enumerate_qutrit_r import enumerate_qutrit_r_candidates
+from solve_qutrit_r_norm import solve_qutrit_r_norm
 
 # definitions
 CHI = 1j*math.sqrt(3)
 OMEGA = np.exp(2*((math.pi*(1j))/3))
 X01 = np.array([[0,1,0], [1,0,0], [0,0,1]],  dtype=complex)
 
-def householder_search_qutrit_R(theta: float, epsilon: float, c: float):
+def householder_search_qutrit_r(theta: float, epsilon: float, c: float):
     """
     :param theta: angle of the rotation matrix we approximate
     :param epsilon: error value, epsilon > 0
@@ -32,7 +32,7 @@ def householder_search_qutrit_R(theta: float, epsilon: float, c: float):
     # gamma = math.pow(-1, math.ceil(f/2))*(chi**(f%2)), but we won't actually divide by it due to floating point error
     while True:
         sign = ((-1) ** math.ceil(f / 2))
-        candidates = enumerate_qutrit_R_candidates(theta / 2, eps_prime, f)
+        candidates = enumerate_qutrit_r_candidates(theta / 2, eps_prime, f)
         for y in candidates:
             # round the sums of elements of y to account for floating point error (because their sums are always integers)
             x = [int(round(y[0] + y[1])), int(round(2 * y[1])), int(round(y[2] + y[3])),
@@ -62,7 +62,7 @@ def householder_search_qutrit_R(theta: float, epsilon: float, c: float):
             v2 = v2_b0 + v2_b1 * OMEGA
             # calculate what the norm ov v3 must be
             norm = 3 ** f - v1_a0 ** 2 + v1_a0 * v1_a1 - v1_a1 ** 2 - v2_b0 ** 2 + v2_b0 * v2_b1 - v2_b1 ** 2  # 3^f - norms of v1 and v2
-            v3 = solve_qutrit_R_norm(norm)
+            v3 = solve_qutrit_r_norm(norm)
             if v3 is not None:  # v3 with necessary norm exists
                 v3_c0 = int(v3[0])
                 v3_c1 = int(v3[1])
