@@ -33,7 +33,10 @@ The rest of this README will explain what to expect from each folder and how to 
 
 ## Pipeline 1: $(C+R)_3$
 
-Our first pipeline gives the exact word decomposition of a $(C+R)_3$ which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error by implementing the algorithms described in Ref. [\1]. We also include files for algorithm testing, data collected from our tests, and statistical analysis on the data we collected. 
+Our first pipeline gives the exact word decomposition of a $(C+R)_3$ which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error by implementing the algorithms described in Ref. [\1]. We also include files for algorithm testing, data collected from our tests, and statistical analysis on the data we collected. The following lies in folder Pipeline1_Qutrit_R:
+- The Householder Algorithm requires: (**1**) **enumerate_qutrit_r.py**, (**2**) **solve_qutrit_r_norm.py**, and (**3**) **householder_search_qutrit_r.py**
+- Exact synthesis lies in: **qutrit_r_exact_synthesis.py** and **sde0_table.py** with stress tests: **test_exactdecomp_roundtrip.py** and **test_Kalra_optimality_datacollection.py**
+- The Householder -> Exact synthesis algorithm lies in: **qutrit_r_pipeline.py** and **test_qutrit_r_householder.py**
 
 ## Pipeline 2: $(C+T)_3$
 
