@@ -16,15 +16,15 @@ import numpy as np
 from householder_search_qutrit_R import householder_search_qutrit_R
 
 EPSILONS = (1.0, 0.1, 0.01, 0.001, 0.0001, 0.00001, 0.000001, 0.0000001, 0.00000001, 0.000000001)
-GRID_SIZE = 4
+GRID_SIZE = 100
 C = 0.35
 
 # Bumped up for the overnight full run -- some (theta, epsilon) combos are
 # genuinely slow, not stuck; give them a fair shot instead of timing them
 # out at the old 90s.
-CASE_TIMEOUT_SECONDS = 300
+CASE_TIMEOUT_SECONDS = 900
 
-R_CSV = Path("clifford_R_counts_alleps_TEST.csv")
+R_CSV = Path("pipeline1_outputs.csv")
 
 # Set for reproducible grid angles across runs.
 RANDOM_SEED = 9713448162
