@@ -111,7 +111,7 @@ def _householder_result(theta, epsilon):
 
 
 def _run_r_case(theta, epsilon):
-    from qutrit_exact_synthesisR import converter, CR_decomposition
+    from qutrit_r_exact_synthesis import converter, CR_decomposition
 
     search_output = _householder_result(theta, epsilon)
     V_cof = search_output[1]
