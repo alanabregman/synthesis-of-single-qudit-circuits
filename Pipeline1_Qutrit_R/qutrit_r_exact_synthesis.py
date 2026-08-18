@@ -33,7 +33,7 @@ from instantiations import (Omega3,
     H, mult, topleft, f_of,
     D_gate, R_gate, X_gate, to_key
 )
-from clifford_table import T_D
+from sde0_table import T_D
 
 # create a converter that accesses the list of outputs from householder and grabs the coefficient matrix
 
