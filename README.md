@@ -22,8 +22,8 @@ each component. For questions about specific implementations, please contact the
 
 - **Alana Bregman** — Householder search, lattice enumeration,
   and norm solving algorithms for each pipeline.
-- **Kumkum Nema** — $(C+R)_3$ exact synthesis algorithm and the $(C+T)_5$
-  Sawicki–Karnas test.
+- **Kumkum Nema** — $(C+R)_3$ exact synthesis algorithm, the $(C+T)_5$
+  Sawicki–Karnas test, and data analysis for N_T and N_R scaling.
 - **Weslee Nguyen** — $(C+T)_3$ exact synthesis algorithm and the $(C+T)_5$
   normal-form uniqueness proof.
 
@@ -33,15 +33,15 @@ The rest of this README will explain what to expect from each folder and how to 
 
 ## Pipeline 1: $(C+R)_3$
 
-Our first pipeline gives the exact word decomposition of a $(C+R)_3$ which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error by implementing the algorithms described in Ref. [\1]. We also include test files and data collected from our tests.
+Our first pipeline gives the exact word decomposition of a $(C+R)_3$ which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error by implementing the algorithms described in Ref. [\1]. We also include files for algorithm testing, data collected from our tests, and statistical analysis on the data we collected. 
 
 ## Pipeline 2: $(C+T)_3$
 
-Our second pipeline includes a working generalized Householder search algorithm which finds a matrix with entries in the ninth cyclotomic ring which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error, and a working implementation of Ref. [\2]'s exact synthesis algorithm, which decomposes a given gate in $(C+T)_3$ into words. If the output of the Householder search is in $(C+T)_3$, it can be fed into the exact synthesis algorithm to get an exact word decomposition, and if it is not in $(C+T)_3$ the exact synthesis will fail.
+Our second pipeline includes a working generalized Householder search algorithm which finds a matrix with entries in the ninth cyclotomic ring to approximates a given $R_z(\theta)$ rotation within $\epsilon$ error, and a working implementation of Ref. [\2]'s exact synthesis algorithm, which decomposes a given gate in $(C+T)_3$ into words. If the output of the Householder search is in $(C+T)_3$, it can be fed into the exact synthesis algorithm to get an exact word decomposition, and if it's not in $(C+T)_3$ the exact synthesis will fail. We include files for algorithm testing, data collected from our tests, and statistical analysis on the data we collected.
 
 ## Pipeline 3: $(C+T)_5$
 
-Our third pipeline includes a working generalized Householder search algorithm which finds a matrix with entries in the fifth cyclotomic ring which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error. If the output of the Householder search is in $(C+T)_5$, it can be fed into the exact synthesis algorithm to get an exact word decomposition, and if it is not in $(C+T)_5$ the exact synthesis will fail. We are in the process of writing up the ququint exact synthesis algorithm.
+Our third pipeline includes a working generalized Householder search algorithm which finds a matrix with entries in the fifth cyclotomic ring which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error. If the output of the Householder search is in $(C+T)_5$, it can be fed into the exact synthesis algorithm to get an exact word decomposition, and if it is not in $(C+T)_5$ the exact synthesis will fail. We include files for algorithm testing and are in the process of implementing the ququint exact synthesis algorithm.
 
 # Installation Instructions
 
