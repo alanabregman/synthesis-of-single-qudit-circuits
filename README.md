@@ -46,17 +46,17 @@ Our third pipeline includes a working generalized Householder search algorithm w
 # Installation Instructions
 
 The following lies in folder Pipeline1_Qutrit_R:
-- Approximate Synthesis for Householder Search (**1**) **enumerate_qutrit_r.py**, (**2**) **solve_qutrit_r_norm.py**, and (**3**) **householder_search_qutrit_r.py**
+- Approximate Synthesis for Householder Search: (**1**) **enumerate_qutrit_r.py**, (**2**) **solve_qutrit_r_norm.py**, and (**3**) **householder_search_qutrit_r.py**
 - Testing of the Householder Search algorithm: **test_qutrit_r_householder.py**
 - Exact Synthesis in $(C+R)_3$: **qutrit_r_exact_synthesis.py** and **sde0_table.py**
 - Testing of the Exact Synthesis algorithm: **test_exactdecomp_roundtrip.py** and **test_Kalra_optimality_datacollection.py**
 - The full Approximate-to-exact **Pipeline 1**: **qutrit_r_pipeline.py**
-- Data collection and analysis of $N_R$ scaling versus synthesis error for Pipeline 1:
+- Data collection and analysis of $N_R$ scaling versus synthesis error for Pipeline 1: 
 
 The following lies in folder Pipeline2_Qutrit_T:
-- Further details on the Householder set and limited algebraic characterization can be found in: **Clifford+T_Details_3.pdf**
-- The Householder Algorithm requires: (**1**) **enumerate_qutrit_t.py**, (**2**) **lattice_helpers.py**, (**3**) **solve_qutrit_t_norm.py**, and (**4**) **householder_search_qutrit_t.py**
-- Exact synthesis lies in: **Qutrit_Exact_Synthesis.py** with stress test: **Stress_Test_Exact3.py**
+- Further details on the Householder set and limited algebraic characterization: **Clifford+T_Details_3.pdf**
+- Approximate Synthesis for Householder Search: (**1**) **enumerate_qutrit_t.py**, (**2**) **lattice_helpers.py**, (**3**) **solve_qutrit_t_norm.py**, and (**4**) **householder_search_qutrit_t.py**
+- Exact Synthesis in $(C+T)_3$: **Qutrit_Exact_Synthesis.py** with stress test: **Stress_Test_Exact3.py**
 - The original Householder -> Exact synthesis algorithm lies in: **CT_qutrit_pipeline.py** and **test_qutrit_t_householder.py**
 - The modified "cleaved" Householder lies in: **Qutrit_Approximate_Cleaver.py**
 - The modified Householder -> Exact synthesis algorithm lies in: **Qutrit_Unified_T.py**
