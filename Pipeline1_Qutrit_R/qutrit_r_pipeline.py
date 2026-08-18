@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
-from householder_search_qutrit_r import householder_search_qutrit_R
+from householder_search_qutrit_r import householder_search_qutrit_r
 
 EPSILONS = (1.0, 0.1, 0.01, 0.001, 0.0001, 0.00001, 0.000001, 0.0000001, 0.00000001, 0.000000001)
 GRID_SIZE = 100
