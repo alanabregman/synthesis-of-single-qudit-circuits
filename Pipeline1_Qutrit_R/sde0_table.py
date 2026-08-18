@@ -1,4 +1,5 @@
-# clifford_table.py
+'''this file is used to build the sde=0 table for lookup at the end of the (C+R) exact synthesis algorithm. it is implemented in a way such 
+that the lookup word will contain at most one R gate'''
 import pickle
 import os
 from collections import deque
