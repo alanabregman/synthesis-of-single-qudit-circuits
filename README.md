@@ -33,14 +33,24 @@ The rest of this README will explain what to expect from each folder and how to 
 
 ## Pipeline 1: $(C+R)_3$
 
-Our first pipeline gives the exact word decomposition of a $(C+R)_3$ which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error by implementing the algorithms described in Ref. [\1]. We also include files for algorithm testing, data collected from our tests, and statistical analysis on the data we collected. The following lies in folder Pipeline1_Qutrit_R:
+Our first pipeline gives the exact word decomposition of a $(C+R)_3$ which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error by implementing the algorithms described in Ref. [\1]. We also include files for algorithm testing, data collected from our tests, and statistical analysis on the data we collected.
+
+## Pipeline 2: $(C+T)_3$
+
+Our second pipeline includes a working generalized Householder search algorithm which finds a matrix with entries in the ninth cyclotomic ring to approximates a given $R_z(\theta)$ rotation within $\epsilon$ error, and a working implementation of Ref. [\2]'s exact synthesis algorithm, which decomposes a given gate in $(C+T)_3$ into words. If the output of the Householder search is in $(C+T)_3$, it can be fed into the exact synthesis algorithm to get an exact word decomposition, and if it's not in $(C+T)_3$ the exact synthesis will fail. We include files for algorithm testing, data collected from our tests, and statistical analysis on the data we collected. 
+
+## Pipeline 3: $(C+T)_5$
+
+Our third pipeline includes a working generalized Householder search algorithm which finds a matrix with entries in the fifth cyclotomic ring which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error. If the output of the Householder search is in $(C+T)_5$, it can be fed into the exact synthesis algorithm to get an exact word decomposition, and if it is not in $(C+T)_5$ the exact synthesis will fail. We include files for algorithm testing and are in the process of implementing the ququint exact synthesis algorithm. 
+
+# Installation Instructions
+
+The following lies in folder Pipeline1_Qutrit_R:
 - The Householder Algorithm requires: (**1**) **enumerate_qutrit_r.py**, (**2**) **solve_qutrit_r_norm.py**, and (**3**) **householder_search_qutrit_r.py**
 - Exact synthesis lies in: **qutrit_r_exact_synthesis.py** and **sde0_table.py** with stress tests: **test_exactdecomp_roundtrip.py** and **test_Kalra_optimality_datacollection.py**
 - The Householder -> Exact synthesis algorithm lies in: **qutrit_r_pipeline.py** and **test_qutrit_r_householder.py**
 
-## Pipeline 2: $(C+T)_3$
-
-Our second pipeline includes a working generalized Householder search algorithm which finds a matrix with entries in the ninth cyclotomic ring to approximates a given $R_z(\theta)$ rotation within $\epsilon$ error, and a working implementation of Ref. [\2]'s exact synthesis algorithm, which decomposes a given gate in $(C+T)_3$ into words. If the output of the Householder search is in $(C+T)_3$, it can be fed into the exact synthesis algorithm to get an exact word decomposition, and if it's not in $(C+T)_3$ the exact synthesis will fail. We include files for algorithm testing, data collected from our tests, and statistical analysis on the data we collected. The following lies in folder Pipeline2_Qutrit_T:
+The following lies in folder Pipeline2_Qutrit_T:
 - Further details on the Householder set and limited algebraic characterization can be found in: **Clifford+T_Details_3.pdf**
 - The Householder Algorithm requires: (**1**) **enumerate_qutrit_t.py**, (**2**) **lattice_helpers.py**, (**3**) **solve_qutrit_t_norm.py**, and (**4**) **householder_search_qutrit_t.py**
 - Exact synthesis lies in: **Qutrit_Exact_Synthesis.py** with stress test: **Stress_Test_Exact3.py**
@@ -49,18 +59,10 @@ Our second pipeline includes a working generalized Householder search algorithm 
 - The modified Householder -> Exact synthesis algorithm lies in: **Qutrit_Unified_T.py**
 - R v. T comparisons lie in: **test_full_qutrit_pipeline.py**
 
-## Pipeline 3: $(C+T)_5$
-
-Our third pipeline includes a working generalized Householder search algorithm which finds a matrix with entries in the fifth cyclotomic ring which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error. If the output of the Householder search is in $(C+T)_5$, it can be fed into the exact synthesis algorithm to get an exact word decomposition, and if it is not in $(C+T)_5$ the exact synthesis will fail. We include files for algorithm testing and are in the process of implementing the ququint exact synthesis algorithm. The following lies in folder Pipeline3_Ququint_T:
+The following lies in folder Pipeline3_Ququint_T:
 - The full uniqueness proof can be found in: **Clifford+T_Details_5.pdf**
 - The proof for Lemma A.15 can be found in: **Verify_Disyllable_Separation.m**
 - The Householder Algorithm requires: (**1**) **enumerate_ququint_t.py**, (**2**) **lattice_helpers.py**, (**3**) **sawicki_karnas_test.py**, (**4**) **solve_ququint_t_norm.py**, and (**5**) **householder_search_ququint_t.py**
-
-# Installation Instructions
-
-# Testing
-
-# Usage
 
 # Known Limitations
 
