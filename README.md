@@ -43,31 +43,31 @@ Our third pipeline includes a working generalized Householder search algorithm w
 
 # Installation Instructions
 
-**Folder: Pipeline1_Qutrit_R**
+**Folder: pipeline1_qutrit_r**
 
 | Function | File Name(s) | Additional Notes |
 | --- | --- | --- |
 | Approximate Synthesis using Householder Search | **enumerate_qutrit_r.py** <br> **solve_qutrit_r_norm.py** <br> **householder_search_qutrit_r.py** | n/a |
 | Testing of the Householder Search algorithm | **test_qutrit_r_householder.py** | Found in subfolder "tests" |
 | Exact Synthesis in $(C+R)_3$ | **qutrit_r_exact_synthesis.py** <br> **sde0_table.py** | n/a |
-| Testing of the Exact Synthesis algorithm | **test_exactdecomp_roundtrip.py** <br> **test_Kalra_optimality_datacollection.py** | Found in subfolder "tests" |
+| Testing of the Exact Synthesis algorithm | **test_exactdecomp_roundtrip.py** <br> **test_kalra_optimality_datacollection.py** | Found in subfolder "tests" |
 | The full Approximate-to-exact Pipeline 1 | **qutrit_r_pipeline.py** | n/a |
 | Data collection and analysis of $N_R$ scaling <br> versus synthesis error for Pipeline 1 | **pipeline1_outputs.csv** <br> **NR_vs_error_analysis.ipynb** | Found in subfolder "data" |
 
-**Folder: Pipeline2_Qutrit_T**
+**Folder: pipeline2_qutrit_t**
 
 | Function | File Name(s) | Additional Notes |
 | --- | --- | --- |
 | Approximate Synthesis using Householder Search | **enumerate_qutrit_t.py** <br> **lattice_helpers.py** <br> **solve_qutrit_t_norm.py** <br> **householder_search_qutrit_t.py** | n/a |
-| Exact Synthesis in $(C+T)_3$ | **Qutrit_Exact_Synthesis.py** | n/a |
-| Testing of the Exact Synthesis algorithm | **Stress_Test_Exact3.py** | Found in subfolder "tests" |
-| Version 1: Approximate-to-exact Pipeline 2 | **CT_qutrit_pipeline.py** <br> **test_qutrit_t_householder.py** | n/a |
-| Modified Approximate Synthesis using "cleaved" Householder search | **Qutrit_Approximate_Cleaver.py** | n/a |
-| Version 2: Approximate-to-exact Pipeline 2 | **Qutrit_Unified_T.py** | n/a |
+| Exact Synthesis in $(C+T)_3$ | **qutrit_exact_synthesis.py** | n/a |
+| Testing of the Exact Synthesis algorithm | **stress_test_exact3.py** | Found in subfolder "tests" |
+| Version 1: Approximate-to-exact Pipeline 2 | **qutrit_t_pipeline.py** <br> **test_qutrit_t_householder.py** | n/a |
+| Modified Approximate Synthesis using "cleaved" Householder search | **qutrit_approximate_cleaver.py** | n/a |
+| Version 2: Approximate-to-exact Pipeline 2 | **qutrit_unified_t.py** | n/a |
 | Further details on the Householder set and limited algebraic characterization | **Clifford+T_Details_3.pdf** | n/a |
 | Data collection and analysis of $N_T$ scaling <br> versus synthesis error for Pipeline 2 (Version 2) | **pipeline2_outputs.csv** <br> **NT_vs_error_analysis.ipynb** | Found in subfolder "data" |
 
-**Folder: Pipeline3_Ququint_T**
+**Folder: pipeline3_ququint_t**
 
 | Function | File Name(s) | Additional Notes |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ For $(C+T)_3$, because the Qutrit Householder set is empty, running CT_qutrit_pi
 
 If one was interested in recreating the data collection of $N_R$ scaling, note that our run took upwards of 2 full days, and the Householder searches still timed out for $log(1/\epsilon) > 7$. To meet our research time constraints we set the time out to 900 seconds for the approximate synthesis algorithm, but one could remove the time out altogether to see if higher precision epsilons are synthesizable.
 
-The grid search for the ququint approximate synthesis using Householder reflections also has an extremely high runtime, as the enumeration process is conducted in two layers of searching for $(v1,v2)$ pairs followed by anew search for $(v3,v4)$ pairs, prior to solving the norm-solving equation for $v_5$. Thus, in a setup where there is less of a time constraint it could be of interest to run this search without timeouts as well.
+The grid search for the ququint approximate synthesis using Householder reflections also has an extremely high runtime, as the enumeration process is conducted in two layers of searching for $(v1,v2)$ pairs followed by another search for $(v3,v4)$ pairs before we can solve the norm equation for $v_5$. In a setup where there is less of a time constraint it could be of interest to run this search without timeouts as well.
 
 [^1]:  E. J. Gustafson, H. Lamm, D. Liu, E. M. Murairi, and S. Zhu, Synthesis of single-qutrit circuits from Clifford+R gates, Physical Review A, 112 (2025), p. 062414
 
