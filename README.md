@@ -79,11 +79,14 @@ Our third pipeline includes a working generalized Householder search algorithm w
 | The computational proof for universality of $(C+T)_5$ | **sawicki_karnas_test.py** | n/a |
 
 # Known Limitations
-For $(C+T)_3$, because the Qutrit Householder set is empty, running CT_qutrit_pipeline.py should always fail, and the workaround Qutrit_Unified_T.py should always succeed. However, due to large runtime, there are some ceiling parameters that when hit, will cause the algorithm to preemptively fail to prevent excessive lagging that can be manually overwritten if one so chooses. That turns out to be when the stated epsilon is up to $10^{-3}$ with h-count of 15.
 
-# License
+For $(C+T)_3$, because the Qutrit Householder set is empty, running CT_qutrit_pipeline.py should always fail, and the workaround Qutrit_Unified_T.py should always succeed. However, due to large runtime, there are some ceiling parameters that when hit, will cause the algorithm to preemptively fail to prevent excessive lagging that can be manually overwritten if one so chooses. That turns out to be when the stated epsilon is up to $10^{-3}$ with $H$-count of 15.
+
+If one was interested in recreating the data collection of $N_R$ scaling, note that our run took upwards of 2 full days, and the Householder searches still timed out for $log(1/\epsilon) > 7$. To meet our research time constraints we set the time out to 900 seconds for the approximate synthesis algorithm, but one could remove the time out altogether to see if higher precision epsilons are synthesizable.
+
+The grid search for the ququint approximate synthesis using Householder reflections also has an extremely high runtime, as the enumeration process is conducted in two layers of searching for $(v1,v2)$ pairs followed by anew search for $(v3,v4)$ pairs, prior to solving the norm-solving equation for $v_5$. Thus, in a setup where there is less of a time constraint it could be of interest to run this search without timeouts as well.
 
 # References
-[[1]] Gustafson
-[[2]] Kalra
-[[3]] Prakash
+[[1]] E. J. Gustafson, H. Lamm, D. Liu, E. M. Murairi, and S. Zhu, Synthesis of single-qutrit circuits from Clifford+R gates, Physical Review A, 112 (2025), p. 062414
+[[2]] A. R. Kalra, M. Mosca, and D. Valluri, Synthesis and arithmetic of single qutrit circuits, Quantum, 9 (2025), p. 1647
+[[3]] S. Prakash, A. Jain, B. Kapur, and S. Seth, Normal form for single-qutrit Clifford+T operators and synthesis of single-qutrit gates, Physical Review A, 98 (2018), p. 032304
