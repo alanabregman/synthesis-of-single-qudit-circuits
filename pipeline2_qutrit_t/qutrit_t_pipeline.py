@@ -11,7 +11,7 @@ epsilon and resulting data for each decomposition: theta, epsilon,
 synthesis error, T word, T count, and status/failure_reason for any case
 that timed out or hit a decomposition error.
 run: 
-python -m unittest ct_qutrit_pipeline -v
+python -m unittest qutrit_t_pipeline -v
 """
 
 import csv
@@ -25,7 +25,6 @@ from pathlib import Path
 import numpy as np
 from householder_search_qutrit_t import householder_search_qutrit_t
 
-# log10(1/epsilon) from 1 to 7 -> epsilon = 1e-1 ... 1e-7
 EPSILONS = (1.0, 0.1, 0.01)
 GRID_SIZE = 1
 C = 0.35

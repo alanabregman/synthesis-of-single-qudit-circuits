@@ -60,9 +60,10 @@ Our third pipeline includes a working generalized Householder search algorithm w
 | Function | File Name(s) | Additional Notes |
 | --- | --- | --- |
 | Approximate Synthesis using Householder Search | **enumerate_qutrit_t.py** <br> **lattice_helpers.py** <br> **solve_qutrit_t_norm.py** <br> **householder_search_qutrit_t.py** | n/a |
+| Testing of the Householder Search algorithm | **test_qutrit_t_householder.py** | Found in subfolder "tests" |
 | Exact Synthesis in $(C+T)_3$ | **qutrit_t_exact_synthesis.py** | n/a |
 | Testing of the Exact Synthesis algorithm | **stress_test_exact3.py** | Found in subfolder "tests" |
-| Version 1: Approximate-to-exact Pipeline 2 | **qutrit_t_pipeline.py** <br> **test_qutrit_t_householder.py** | n/a |
+| Version 1: Approximate-to-exact Pipeline 2 | **qutrit_t_pipeline.py** | n/a |
 | Modified Approximate Synthesis using "cleaved" Householder search | **qutrit_approximate_cleaver.py** | n/a |
 | Version 2: Approximate-to-exact Pipeline 2 | **qutrit_unified_t.py** | n/a |
 | Further details on the Householder set and limited algebraic characterization | **Clifford+T_Details_3.pdf** | n/a |
@@ -79,7 +80,7 @@ Our third pipeline includes a working generalized Householder search algorithm w
 
 # Installation Instructions
 
-The approximate synthesis algorithms in Pipelines 1 and 2 use SageMath and fpylll in addition to standard Python packages, so we recommend using Conda/Miniforge to create the environment:
+The approximate synthesis algorithms in Pipelines 2 and 3 use SageMath and fpylll in addition to standard Python packages, so we recommend using Conda/Miniforge to create the environment:
 
     conda env create -f environment.yml
     conda activate qudit-synthesis

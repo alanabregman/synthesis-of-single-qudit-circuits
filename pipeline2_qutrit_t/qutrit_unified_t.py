@@ -21,6 +21,7 @@ from typing import Dict, List, Optional, Tuple
 import numpy as np
 from scipy.spatial import cKDTree
 import qutrit_approximate_cleaver as cleaver
+import csv
 
 
 # Initialize
@@ -484,6 +485,17 @@ def run_experiment() -> None:
 
     if plot_path.exists():
         print(f"  {plot_path}")
+    
+    csv_path = output_dir / "pipeline2_outputs.csv"
+
+    if all_target_rows:
+        with csv_path.open("w", newline="") as output:
+            writer = csv.DictWriter(
+                output,
+                fieldnames=all_target_rows[0].keys(),
+            )
+            writer.writeheader()
+            writer.writerows(all_target_rows)
 
 if __name__ == "__main__":
     run_experiment()

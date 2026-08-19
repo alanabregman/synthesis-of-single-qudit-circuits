@@ -30,7 +30,7 @@ def test_decomposition_round_trip():
     V = mult(word)
     # print(V)
 
-    dec = CR.decomposition(V)
+    dec = CR_decomposition(V)
     name_list = dec[0] #list of names, not gates
 
     gate_list = []
