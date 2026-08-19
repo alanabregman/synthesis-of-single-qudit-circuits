@@ -12,7 +12,7 @@ This project involved the development of three approximate-and-exact gate synthe
 
 Each qutrit pipeline first performs an approximate synthesis algorithm using a Householder reflection search over an appropriate cyclotomic integer ring lattice to approximate an arbitrary $R_z(\theta)$ rotation within error $\epsilon$, followed by an exact synthesis algorithm decomposing the resulting reflection into a word over the chosen generators. The ququint exact synthesis algorithm is still in progress, but once it is implemented the ququint pipeline will do the same.
 
-For $(C+R)_3$, we implement and empirically validate an existing Householder search algorithm [^1] and decomposition algorithm [^2], confirming near-optimal logarithmic scaling of R-gate count with $1/\epsilon$. For $(C+T)_3$, we generalize the Householder search algorithm to a larger cyclotomic ring and pair it with a known exact synthesis algorithm [^3], introducing a projective search to characterize the underlying implementation obstructions group-theoretically. For $(C+T)_5$, we generalize the Householder approximate search algorithm to ququints and give a new proof establishing the uniqueness and T-optimality of the normal form used in the ququint generalization of the  $(C+T)_3$ exact synthesis algorithm.
+For $(C+R)_3$, we implement and empirically validate an existing Householder search algorithm [^1] and decomposition algorithm [^2], confirming near-optimal logarithmic scaling of R-gate count with $1/\epsilon$. For $(C+T)_3$, we generalize the Householder search algorithm to a larger cyclotomic ring and pair it with a known exact synthesis algorithm [^3], and develop a modified Householder search that addresses initial implementation obstructions. For $(C+T)_5$, we generalize the Householder approximate search algorithm to ququints and give a new proof establishing the uniqueness and T-optimality of the normal form used in the ququint generalization of the  $(C+T)_3$ exact synthesis algorithm.
 
 This repository is organized into three folders, each containing the code for one pipeline. 
 
@@ -23,8 +23,7 @@ This project was completed collaboratively but primary implementation contributi
 - **Alana Bregman** — Householder search and associated algorithms for each pipeline.
 - **Kumkum Nema** — $(C+R)_3$ exact synthesis algorithm, the $(C+T)_5$
   Sawicki–Karnas proof, and data analysis for $N_T$ and $N_R$ scaling.
-- **Weslee Nguyen** — $(C+T)_3$ exact synthesis algorithm and the $(C+T)_5$
-  normal-form uniqueness proof.
+- **Weslee Nguyen** — $(C+T)_3$ exact synthesis algorithm, $(C+T)_d, d = 3, 5$ modified Householder search, and the $(C+T)_5$ normal-form uniqueness proof.
 
 The rest of this README will explain what to expect from each folder and how to run our code.
 
