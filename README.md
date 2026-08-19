@@ -16,9 +16,7 @@ This repository is organized into three folders, each containing the code for on
 
 ## Contributors
 
-This project was completed collaborativelym but primary implementation
-contributions are listed below to indicate who worked most directly on
-each component. For questions about specific implementations, please contact the author by email, as listed above.
+This project was completed collaboratively but primary implementation contributions are listed below to indicate who worked most directly on each component. For questions about specific implementations, please contact the author by email, as listed above.
 
 - **Alana Bregman** — Householder search, lattice enumeration,
   and norm solving algorithms for each pipeline.
