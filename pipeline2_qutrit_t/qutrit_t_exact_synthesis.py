@@ -691,7 +691,7 @@ class QutritExactSynthesizer:
             raise ArithmeticError(f"Expected 162 terminal elements, but there's {len(table)}.")
         return table
 
-    # Takes M in (C+T)_5 and exactly synthesizes
+    # Takes M in (C+T)_3 and exactly synthesizes
     def synthesize(
         self,
         matrix: Matrix3,
@@ -699,7 +699,7 @@ class QutritExactSynthesizer:
         check_unitary: bool = True,
     ) -> SynthesisResult:
 
-        # First check properties of matrices in (C+T)_5
+        # First check properties of matrices in (C+T)_3
         if check_unitary and not matrix.is_unitary():
             raise SynthesisError("The input matrix is not exactly unitary.")
 

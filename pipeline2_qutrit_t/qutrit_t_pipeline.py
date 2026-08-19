@@ -122,10 +122,10 @@ def _householder_result(theta, epsilon):
 
 
 def _run_t_case(theta, epsilon):
-    from Qutrit_Exact_Synthesis import (
-        DEFAULT_SYNTHESIZER,
-        matrix_from_householder,
-    )
+    from qutrit_t_exact_synthesis import (
+    Exact_Synthesizer,
+    matrix_from_householder,
+)
 
     V, V_cof, f, error = _householder_result(theta, epsilon)
 
@@ -158,7 +158,7 @@ def _run_t_case(theta, epsilon):
 
     # Check 3: run exact synthesis and report the precise failure stage.
     try:
-        result = DEFAULT_SYNTHESIZER.synthesize(t_matrix)
+        result = Exact_Synthesizer.synthesize(t_matrix)
     except Exception as exc:
         raise AssertionError(
             "Clifford+T synthesis failed\n"

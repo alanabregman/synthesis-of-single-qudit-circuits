@@ -1,7 +1,7 @@
 """
 This file contains two helpers for the lattice enumeration algorithms in pipelines 2 and 3:
 1. A helper that implements LLL reduction of a real Minkowski lattice basis using fpylll.
-2. A helper that retreives the Gram-Schmidt data of a reduced basis, used in
+2. A helper that retrieves the Gram-Schmidt data of a reduced basis, used in
  Schnorr-Euchner KFP enumeration.
 """
 

@@ -30,17 +30,17 @@ The rest of this README will explain what to expect from each folder and how to 
 
 ## Pipeline 1: $(C+R)_3$
 
-Our first pipeline implements an existing Householder search algorithm from Ref. [^1] which finds a matrix with entries in the third cyclotomic ring to approximates a given $R_z(\theta)$ rotation within $\epsilon$ error, and a working implementation of Ref. [^2]'s exact synthesis algorithm, which decomposes a given gate in $(C+R)_3$ into a word. Since the outputs of this Householder search are guaranteed to return matrices synthesizable by $(C+R)_3$, the full pipeline runs with no errors. We additionally collected data to measure how $N_R$ scales with the synthesis error of the Householder approximations. We include files for algorithm testing, data collected from our tests, and statistical analysis on the data we collected. 
+Our first pipeline implements an existing Householder search algorithm from Ref. [^1] which finds a matrix with entries in the third cyclotomic ring to approximate a given $R_z(\theta)$ rotation within $\epsilon$ error, and a working implementation of Ref. [^2]'s exact synthesis algorithm, which decomposes a given gate in $(C+R)_3$ into a word. Since the outputs of this Householder search are guaranteed to return matrices synthesizable by $(C+R)_3$, the full pipeline runs with no errors. We additionally collected data to measure how $N_R$ scales with the synthesis error of the Householder approximations. We include files for algorithm testing, data collected from our tests, and statistical analysis on the data we collected. 
 
 ## Pipeline 2: $(C+T)_3$
 
-Our second pipeline includes a working generalized Householder search algorithm which finds a matrix with entries in the ninth cyclotomic ring to approximates a given $R_z(\theta)$ rotation within $\epsilon$ error, and a working implementation of Ref. [^3]'s exact synthesis algorithm, which decomposes a given gate in $(C+T)_3$ into a word. If the output of the Householder search is in $(C+T)_3$, it can be fed into the exact synthesis algorithm to get an exact word decomposition, and if it's not in $(C+T)_3$ the exact synthesis will fail. We include files for algorithm testing, data collected from our tests, and statistical analysis on the data we collected. 
+Our second pipeline includes a working generalized Householder search algorithm which finds a matrix with entries in the ninth cyclotomic ring to approximate a given $R_z(\theta)$ rotation within $\epsilon$ error, and a working implementation of Ref. [^3]'s exact synthesis algorithm, which decomposes a given gate in $(C+T)_3$ into a word. If the output of the Householder search is in $(C+T)_3$, it can be fed into the exact synthesis algorithm to get an exact word decomposition, and if it's not in $(C+T)_3$ the exact synthesis will fail. We include files for algorithm testing, data collected from our tests, and statistical analysis on the data we collected. 
 
 ## Pipeline 3: $(C+T)_5$
 
 Our third pipeline includes a working generalized Householder search algorithm which finds a matrix with entries in the fifth cyclotomic ring which approximates a given $R_z(\theta)$ rotation within $\epsilon$ error. If the output of the Householder search is in $(C+T)_5$, it can be fed into a new $N_T$-optimal exact synthesis algorithm to get an exact word decomposition, and if it is not in $(C+T)_5$ the exact synthesis will fail. We include files for algorithm testing and are in the process of implementing the ququint exact synthesis algorithm. We additionally include the computational and theoretical proofs that justify the $N_T$-optimality of the exact synthesis algorithm that this pipeline utilizes.
 
-# Installation Instructions
+# Repository Contents
 
 **Folder: pipeline1_qutrit_r**
 
@@ -58,7 +58,7 @@ Our third pipeline includes a working generalized Householder search algorithm w
 | Function | File Name(s) | Additional Notes |
 | --- | --- | --- |
 | Approximate Synthesis using Householder Search | **enumerate_qutrit_t.py** <br> **lattice_helpers.py** <br> **solve_qutrit_t_norm.py** <br> **householder_search_qutrit_t.py** | n/a |
-| Exact Synthesis in $(C+T)_3$ | **qutrit_exact_synthesis.py** | n/a |
+| Exact Synthesis in $(C+T)_3$ | **qutrit_t_exact_synthesis.py** | n/a |
 | Testing of the Exact Synthesis algorithm | **stress_test_exact3.py** | Found in subfolder "tests" |
 | Version 1: Approximate-to-exact Pipeline 2 | **qutrit_t_pipeline.py** <br> **test_qutrit_t_householder.py** | n/a |
 | Modified Approximate Synthesis using "cleaved" Householder search | **qutrit_approximate_cleaver.py** | n/a |
@@ -75,9 +75,46 @@ Our third pipeline includes a working generalized Householder search algorithm w
 | The computational proof for Lemma A.15 | **Verify_Disyllable_Separation.m** | n/a |
 | The computational proof for universality of $(C+T)_5$ | **sawicki_karnas_test.py** | n/a |
 
+# Installation Instructions
+
+The approximate synthesis algorithms in Pipelines 1 and 2 use SageMath and fpylll in addition to standard Python packages, so we recommend using Conda/Miniforge to create the environment:
+
+    conda env create -f environment.yml
+    conda activate qudit-synthesis
+
+MATLAB is only required to run the uniqueness proof in pipeline3_ququint_t/Verify_Disyllable_Separation.m.
+
+The Jupyter notebooks in the data directories require a Jupyter-compatible environment.
+
+# Running the Code
+
+## Pipeline 1
+
+Run the full Clifford+R qutrit pipeline from the `pipeline1_qutrit_r` directory:
+
+    python qutrit_r_pipeline.py
+
+Run tests with:
+
+    pytest tests/
+
+## Pipeline 2
+
+The original generalized Householder implementation is contained in `qutrit_t_pipeline.py`.
+
+Run the modified cleaved-search pipeline with:
+
+    python qutrit_unified_t.py
+
+## Pipeline 3
+
+This folder currently contains the ququint approximate Householder search
+and supporting norm-solving/enumeration algorithms. Exact synthesis code
+has not yet been integrated.
+
 # Known Limitations
 
-For $(C+T)_3$, because the Qutrit Householder set is empty, running CT_qutrit_pipeline.py should always fail, and the workaround Qutrit_Unified_T.py should always succeed. However, due to large runtime, there are some ceiling parameters that when hit, will cause the algorithm to preemptively fail to prevent excessive lagging that can be manually overwritten if one so chooses. That turns out to be when the stated epsilon is up to $10^{-3}$ with $H$-count of 15.
+For $(C+T)_3$, because the Qutrit Householder set is empty, running qutrit_t_pipeline.py should always fail, and the workaround qutrit_unified_t.py should always succeed. However, due to large runtime, there are some ceiling parameters that when hit, will cause the algorithm to preemptively fail to prevent excessive lagging that can be manually overwritten if one so chooses. That turns out to be when the stated epsilon is up to $10^{-3}$ with $H$-count of 15.
 
 If one was interested in recreating the data collection of $N_R$ scaling, note that our run took upwards of 2 full days, and the Householder searches still timed out for $log(1/\epsilon) > 7$. To meet our research time constraints we set the time out to 900 seconds for the approximate synthesis algorithm, but one could remove the time out altogether to see if higher precision epsilons are synthesizable.
 

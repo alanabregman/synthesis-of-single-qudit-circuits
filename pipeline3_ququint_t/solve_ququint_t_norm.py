@@ -22,9 +22,9 @@ def solve_ququint_t_norm(norm_K):
     if norm_F == 0:
         return K(0)
 
-    solvable, candidate = norm_F.is_norm(K,element=True) # There is a polynomial in Z[5] with the desired norm
+    solvable, candidate = norm_F.is_norm(K,element=True) # There is a polynomial in the ring with the desired norm
     
-    if not solvable: # There is no polynomial in Z[5] with the desired norm
+    if not solvable: # There is no polynomial in the ring with the desired norm
         return None
 
     v5 = K(candidate)

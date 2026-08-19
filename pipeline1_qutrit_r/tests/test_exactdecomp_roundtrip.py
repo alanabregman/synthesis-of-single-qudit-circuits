@@ -11,13 +11,12 @@ from instantiations import (
     D_gate, R_gate, X_gate, D_inverse, IDENTITY,
     H2, X, Z, H3
 )
-from clifford_table import T_D
 #testing!
 import random
 # round trip decompose test
 
 
-def decomposition_round_trip():
+def test_decomposition_round_trip():
 #generate some random V out of the gate set
     a = random.randint(0,2)
     b = random.randint(0,2)
@@ -31,7 +30,7 @@ def decomposition_round_trip():
     V = mult(word)
     # print(V)
 
-    dec = decomposition(V)
+    dec = CR.decomposition(V)
     name_list = dec[0] #list of names, not gates
 
     gate_list = []

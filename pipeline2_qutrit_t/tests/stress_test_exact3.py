@@ -15,7 +15,7 @@ import random
 import traceback
 from typing import Sequence
 
-import qutrit_exact_synthesis as q
+import qutrit_t_exact_synthesis as q
 
 
 NUMBER_OF_TRIALS       = 1_000
@@ -49,7 +49,7 @@ def test_random_phase_hst_words(
 
         try:
             target = q.evaluate_tokens(input_tokens).scalar_multiply(input_phase) # Make target matrix
-            result = q.DEFAULT_SYNTHESIZER.synthesize(target)                     # Decompose
+            result = q.Exact_Synthesizer.synthesize(target)                     # Decompose
             rebuilt = _multiply_reported_decomposition(result)                    # Rebuild matrix
 
             if rebuilt != target:
@@ -83,7 +83,7 @@ def test_random_normal_forms(
     max_height: int = MAX_NORMAL_FORM_HEIGHT,
 ) -> bool:
     rng         = random.Random(seed)
-    synthesizer = q.DEFAULT_SYNTHESIZER
+    synthesizer = q.Exact_Synthesizer
 
     for trial in range(1, trials + 1):
         height = rng.randint(0, max_height)

@@ -222,16 +222,16 @@ def _search_with_timeout(
 
 def test_input_validation():
     with pytest.raises(ValueError):
-        householder_search_qutrit_T(0.0, 0.1, 0.0)
+        householder_search_qutrit_t(0.0, 0.1, 0.0)
 
     with pytest.raises(ValueError):
-        householder_search_qutrit_T(0.0, 0.1, 1.01)
+        householder_search_qutrit_t(0.0, 0.1, 1.01)
 
     with pytest.raises(ValueError):
-        householder_search_qutrit_T(0.0, 0.0, C)
+        householder_search_qutrit_t(0.0, 0.0, C)
 
     with pytest.raises(ValueError):
-        householder_search_qutrit_T(0.0, -0.1, C)
+        householder_search_qutrit_t(0.0, -0.1, C)
 
 
 @pytest.mark.parametrize(

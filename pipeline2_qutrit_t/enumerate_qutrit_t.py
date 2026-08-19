@@ -29,7 +29,7 @@ P3 = np.array([[0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]])
 
-def enumerate_qutrit_T_candidates(B, theta, epsilon, f):
+def enumerate_qutrit_t_candidates(B, theta, epsilon, f):
     """ Enumerate candidate coefficient vectors within given bounds.
     Yield valid candidate pairs as they are checked.
     """
@@ -114,9 +114,9 @@ def check(x, B, theta, r1, r2, tol):
     embed_2 = P2 @ y
     embed_3 = P3 @ y
 
-    if embed_1 @ embed_1 > r2**2 + tol or 
+    if (embed_1 @ embed_1 > r2**2 + tol or 
         embed_2 @ embed_2 > r2**2 + tol or 
-        embed_3 @ embed_3 > r2**2 + tol:
+        embed_3 @ embed_3 > r2**2 + tol):
         return False
 
     if u @ embed_1 < r1 - tol:
