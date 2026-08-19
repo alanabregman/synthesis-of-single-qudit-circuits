@@ -51,37 +51,34 @@ The following lies in folder Pipeline1_Qutrit_R:
 | File Name(s) | Function | Additional Notes |
 | --- | --- | --- |
 | **enumerate_qutrit_r.py** <br>  **solve_qutrit_r_norm.py** <br> **householder_search_qutrit_r.py** <br> | Approximate Synthesis using Householder Search | n/a |
-| **test_qutrit_r_householder.py** | Testing of the Householder Search algorithm | |
-| **qutrit_r_exact_synthesis.py** <br> **sde0_table.py** | Exact Synthesis in $(C+R)_3$ | |
-| **test_exactdecomp_roundtrip.py** <br> **test_Kalra_optimality_datacollection.py** | Testing of the Exact Synthesis algorithm | |
-| Row 2, Col 1 | The full Approximate-to-exact **Pipeline 1** | Row 2, Col 3 |
-| **pipeline1_outputs.csv** <br> **NR_vs_error_analysis.ipynb** | Data collection and analysis of <br> $N_R$ scaling vs synthesis error for Pipeline 1 | |
-
-
-- Approximate Synthesis using Householder Search: (**1**) **enumerate_qutrit_r.py**, (**2**) **solve_qutrit_r_norm.py**, and (**3**) **householder_search_qutrit_r.py**
-- Testing of the Householder Search algorithm: **test_qutrit_r_householder.py**
-- Exact Synthesis in $(C+R)_3$: **qutrit_r_exact_synthesis.py** and **sde0_table.py**
-- Testing of the Exact Synthesis algorithm: **test_exactdecomp_roundtrip.py** and **test_Kalra_optimality_datacollection.py**
-- The full Approximate-to-exact **Pipeline 1**: **qutrit_r_pipeline.py**
-- Data collection and analysis of $N_R$ scaling versus synthesis error for Pipeline 1: **pipeline1_outputs.csv** and **NR_vs_error_analysis.ipynb**
+| **test_qutrit_r_householder.py** | Testing of the Householder Search algorithm | Found in subfolder "tests" |
+| **qutrit_r_exact_synthesis.py** <br> **sde0_table.py** | Exact Synthesis in $(C+R)_3$ | n/a |
+| **test_exactdecomp_roundtrip.py** <br> **test_Kalra_optimality_datacollection.py** | Testing of the Exact Synthesis algorithm | Found in subfolder "tests" |
+| **qutrit_r_pipeline.py** | The full Approximate-to-exact **Pipeline 1** | n/a |
+| **pipeline1_outputs.csv** <br> **NR_vs_error_analysis.ipynb** | Data collection and analysis of $N_R$ scaling <br> versus synthesis error for Pipeline 1 | Found in subfolder "data" |
 
 The following lies in folder Pipeline2_Qutrit_T:
 
-- Approximate Synthesis using Householder Search: (**1**) **enumerate_qutrit_t.py**, (**2**) **lattice_helpers.py**, (**3**) **solve_qutrit_t_norm.py**, and (**4**) **householder_search_qutrit_t.py**
-- Exact Synthesis in $(C+T)_3$: **Qutrit_Exact_Synthesis.py**
-- Testing of the Exact Synthesis algorithm: **Stress_Test_Exact3.py**
-- Version 1: Approximate-to-exact **Pipeline 2**: **CT_qutrit_pipeline.py** and **test_qutrit_t_householder.py**
-- Modified Approximate Synthesis using "cleaved" Householder search: **Qutrit_Approximate_Cleaver.py**
-- Version 2: Approximate-to-exact **Pipeline 2**: **Qutrit_Unified_T.py**
-- Further details on the Householder set and limited algebraic characterization: **Clifford+T_Details_3.pdf**
-- Data collection and analysis of $N_T$ scaling versus synthesis error for Pipeline 2 (Version 2):  **pipeline2_outputs.csv** and **NT_vs_error_analysis.ipynb**
+
+| File Name(s) | Function | Additional Notes |
+| --- | --- | --- |
+| **enumerate_qutrit_t.py** <br> **lattice_helpers.py** <br> **solve_qutrit_t_norm.py** <br> **householder_search_qutrit_t.py** | Approximate Synthesis using Householder Search | n/a |
+| **Qutrit_Exact_Synthesis.py** | Exact Synthesis in $(C+T)_3$ | n/a |
+| **Stress_Test_Exact3.py** | Testing of the Exact Synthesis algorithm | Found in subfolder "tests" |
+| **CT_qutrit_pipeline.py** <br> **test_qutrit_t_householder.py** | Version 1: Approximate-to-exact **Pipeline 2** | n/a |
+| **Qutrit_Approximate_Cleaver.py** | Modified Approximate Synthesis using "cleaved" Householder search | n/a |
+| **Qutrit_Unified_T.py** | Version 2: Approximate-to-exact **Pipeline 2** | n/a |
+| **Clifford+T_Details_3.pdf** | Further details on the Householder set and limited algebraic characterization | n/a |
+| **pipeline2_outputs.csv** <br> **NT_vs_error_analysis.ipynb** | Data collection and analysis of $N_T$ scaling <br> versus synthesis error for Pipeline 2 (Version 2) | Found in subfolder "data" |
 
 The following lies in folder Pipeline3_Ququint_T:
 
-- Approximate Synthesis using Householder Search: (**1**) **enumerate_ququint_t.py**, (**2**) **lattice_helpers.py**, (**4**) **solve_ququint_t_norm.py**, and (**5**) **householder_search_ququint_t.py**
-- Full proof of uniqueness of exact synthesis decomposition in $(C+T)_5$: **Clifford+T_Details_5.pdf**
-- The computational proof for Lemma A.15: **Verify_Disyllable_Separation.m**
-- The computational proof for universality of $(C+T)_5$:  (**3**) **sawicki_karnas_test.py**,
+| File Name(s) | Function | Additional Notes |
+| --- | --- | --- |
+| **enumerate_ququint_t.py** <br> **lattice_helpers.py** <br> **solve_ququint_t_norm.py** <br> **householder_search_ququint_t.py** | Approximate Synthesis using Householder Search | n/a |
+| **Clifford+T_Details_5.pdf** | Full proof of uniqueness of exact synthesis decomposition in $(C+T)_5$ | n/a |
+| **Verify_Disyllable_Separation.m** | The computational proof for Lemma A.15 | n/a |
+| **sawicki_karnas_test.py** | The computational proof for universality of $(C+T)_5$ | n/a |
 
 # Known Limitations
 For $(C+T)_3$, because the Qutrit Householder set is empty, running CT_qutrit_pipeline.py should always fail, and the workaround Qutrit_Unified_T.py should always succeed. However, due to large runtime, there are some ceiling parameters that when hit, will cause the algorithm to preemptively fail to prevent excessive lagging that can be manually overwritten if one so chooses. That turns out to be when the stated epsilon is up to $10^{-3}$ with h-count of 15.
