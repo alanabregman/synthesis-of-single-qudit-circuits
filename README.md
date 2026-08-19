@@ -53,7 +53,7 @@ Our third pipeline includes a working generalized Householder search algorithm w
 | Testing of the Householder Search algorithm | **test_qutrit_r_householder.py** | Found in subfolder "tests" |
 | Exact Synthesis in $(C+R)_3$ | **qutrit_r_exact_synthesis.py** <br> **sde0_table.py** | n/a |
 | Testing of the Exact Synthesis algorithm | **test_exactdecomp_roundtrip.py** <br> **test_Kalra_optimality_datacollection.py** | Found in subfolder "tests" |
-| The full Approximate-to-exact **Pipeline 1** | **qutrit_r_pipeline.py** | n/a |
+| The full Approximate-to-exact Pipeline 1 | **qutrit_r_pipeline.py** | n/a |
 | Data collection and analysis of $N_R$ scaling <br> versus synthesis error for Pipeline 1 | **pipeline1_outputs.csv** <br> **NR_vs_error_analysis.ipynb** | Found in subfolder "data" |
 
 **Folder: Pipeline2_Qutrit_T**
@@ -63,9 +63,9 @@ Our third pipeline includes a working generalized Householder search algorithm w
 | Approximate Synthesis using Householder Search | **enumerate_qutrit_t.py** <br> **lattice_helpers.py** <br> **solve_qutrit_t_norm.py** <br> **householder_search_qutrit_t.py** | n/a |
 | Exact Synthesis in $(C+T)_3$ | **Qutrit_Exact_Synthesis.py** | n/a |
 | Testing of the Exact Synthesis algorithm | **Stress_Test_Exact3.py** | Found in subfolder "tests" |
-| Version 1: Approximate-to-exact **Pipeline 2** | **CT_qutrit_pipeline.py** <br> **test_qutrit_t_householder.py** | n/a |
+| Version 1: Approximate-to-exact Pipeline 2 | **CT_qutrit_pipeline.py** <br> **test_qutrit_t_householder.py** | n/a |
 | Modified Approximate Synthesis using "cleaved" Householder search | **Qutrit_Approximate_Cleaver.py** | n/a |
-| Version 2: Approximate-to-exact **Pipeline 2** | **Qutrit_Unified_T.py** | n/a |
+| Version 2: Approximate-to-exact Pipeline 2 | **Qutrit_Unified_T.py** | n/a |
 | Further details on the Householder set and limited algebraic characterization | **Clifford+T_Details_3.pdf** | n/a |
 | Data collection and analysis of $N_T$ scaling <br> versus synthesis error for Pipeline 2 (Version 2) | **pipeline2_outputs.csv** <br> **NT_vs_error_analysis.ipynb** | Found in subfolder "data" |
 
