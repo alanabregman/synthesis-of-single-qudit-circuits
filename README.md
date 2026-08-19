@@ -47,6 +47,13 @@ Our third pipeline includes a working generalized Householder search algorithm w
 
 The following lies in folder Pipeline1_Qutrit_R:
 
+
+| Header 1 | Header 2 | Header 3 |
+| --- | --- | --- |
+| Row 1, Col 1 | Row 1, Col 2 | Row 1, Col 3 |
+| Row 2, Col 1 | Row 2, Col 2 | Row 2, Col 3 |
+
+
 - Approximate Synthesis using Householder Search: (**1**) **enumerate_qutrit_r.py**, (**2**) **solve_qutrit_r_norm.py**, and (**3**) **householder_search_qutrit_r.py**
 - Testing of the Householder Search algorithm: **test_qutrit_r_householder.py**
 - Exact Synthesis in $(C+R)_3$: **qutrit_r_exact_synthesis.py** and **sde0_table.py**
