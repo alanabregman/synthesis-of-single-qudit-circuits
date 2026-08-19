@@ -8,7 +8,9 @@ Weslee Nguyen - University of Arizona - nguyenw@arizona.edu
 
 # Overview
 
-The project involved the development of three approximate-and-exact gate synthesis pipelines for single-qudit rotations in dimensions 3 (qutrits) and 5 (ququints), targeting the Clifford+R and Clifford+T gate sets. Each qutrit pipeline first performs an approximate synthesis algorithm using a Householder reflection search over an appropriate cyclotomic integer ring lattice to approximate an arbitrary $R_z(\theta)$ rotation within error $\epsilon$, followed by an exact synthesis algorithm decomposing the resulting reflection into a word over the chosen generators. The ququint exact synthesis algorithm is still in progress, but with it the ququint pipeline will do the same.
+This project involved the development of three approximate-and-exact gate synthesis pipelines for single-qudit rotations in dimensions 3 (qutrits) and 5 (ququints), targeting the Clifford+R and Clifford+T gate sets. 
+
+Each qutrit pipeline first performs an approximate synthesis algorithm using a Householder reflection search over an appropriate cyclotomic integer ring lattice to approximate an arbitrary $R_z(\theta)$ rotation within error $\epsilon$, followed by an exact synthesis algorithm decomposing the resulting reflection into a word over the chosen generators. The ququint exact synthesis algorithm is still in progress, but once it is implemented the ququint pipeline will do the same.
 
 For $(C+R)_3$, we implement and empirically validate an existing Householder search algorithm [^1] and decomposition algorithm [^2], confirming near-optimal logarithmic scaling of R-gate count with $1/\epsilon$. For $(C+T)_3$, we generalize the Householder search algorithm to a larger cyclotomic ring and pair it with a known exact synthesis algorithm [^3], introducing a projective search to characterize the underlying implementation obstructions group-theoretically. For $(C+T)_5$, we generalize the Householder approximate search algorithm to ququints and give a new proof establishing the uniqueness and T-optimality of the normal form used in the ququint generalization of the  $(C+T)_3$ exact synthesis algorithm.
 
@@ -51,7 +53,7 @@ Our third pipeline includes a working generalized Householder search algorithm w
 | Exact Synthesis in $(C+R)_3$ | **qutrit_r_exact_synthesis.py** <br> **sde0_table.py** | n/a |
 | Testing of the Exact Synthesis algorithm | **test_exactdecomp_roundtrip.py** <br> **test_kalra_optimality_datacollection.py** | Found in subfolder "tests" |
 | The full Approximate-to-exact Pipeline 1 | **qutrit_r_pipeline.py** | n/a |
-| Data collection and analysis of $N_R$ scaling <br> versus synthesis error for Pipeline 1 | **pipeline1_outputs.csv** <br> **NR_vs_error_analysis.ipynb** | Found in subfolder "data" |
+| Data collection and analysis of $N_R$ scaling <br> versus synthesis error for Pipeline 1 | **pipeline1_outputs.csv** <br> **NR_vs_error_analysis.ipynb** | Found in subfolder "data_and_analysis" |
 
 **Folder: pipeline2_qutrit_t**
 
@@ -64,7 +66,7 @@ Our third pipeline includes a working generalized Householder search algorithm w
 | Modified Approximate Synthesis using "cleaved" Householder search | **qutrit_approximate_cleaver.py** | n/a |
 | Version 2: Approximate-to-exact Pipeline 2 | **qutrit_unified_t.py** | n/a |
 | Further details on the Householder set and limited algebraic characterization | **Clifford+T_Details_3.pdf** | n/a |
-| Data collection and analysis of $N_T$ scaling <br> versus synthesis error for Pipeline 2 (Version 2) | **pipeline2_outputs.csv** <br> **NT_vs_error_analysis.ipynb** | Found in subfolder "data" |
+| Data collection and analysis of $N_T$ scaling <br> versus synthesis error for Pipeline 2 (Version 2) | **pipeline2_outputs.csv** <br> **NT_vs_error_analysis.ipynb** | Found in subfolder "data_and_analysis" |
 
 **Folder: pipeline3_ququint_t**
 
