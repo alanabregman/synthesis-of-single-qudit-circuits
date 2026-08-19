@@ -51,7 +51,7 @@ Our third pipeline includes a working generalized Householder search algorithm w
 | Approximate Synthesis using Householder Search | **enumerate_qutrit_r.py** <br> **solve_qutrit_r_norm.py** <br> **householder_search_qutrit_r.py** | n/a |
 | Testing of the Householder Search algorithm | **test_qutrit_r_householder.py** | Found in subfolder "tests" |
 | Exact Synthesis in $(C+R)_3$ | **qutrit_r_exact_synthesis.py** <br> **sde0_table.py** | n/a |
-| Testing of the Exact Synthesis algorithm | **test_exactdecomp_roundtrip.py** <br> **test_kalra_optimality_datacollection.py** | Found in subfolder "tests" |
+| Testing of the Exact Synthesis algorithm | **test_exactdecomp_roundtrip.py** <br> **test_kalra_optimality_datacollection.py** <br> **kalra_optimality_analysis.ipynb** | Found in subfolder "tests" |
 | The full Approximate-to-exact Pipeline 1 | **qutrit_r_pipeline.py** | n/a |
 | Data collection and analysis of $N_R$ scaling <br> versus synthesis error for Pipeline 1 | **pipeline1_outputs.csv** <br> **NR_vs_error_analysis.ipynb** | Found in subfolder "data_and_analysis" |
 
