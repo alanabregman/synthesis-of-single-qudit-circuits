@@ -116,7 +116,7 @@ has not yet been integrated.
 
 # Known Limitations
 
-For $(C+T)_3$, because the Qutrit Householder set is empty, running qutrit_t_pipeline.py should always fail, and the workaround qutrit_unified_t.py should always succeed. However, due to large runtime, there are some ceiling parameters that when hit, will cause the algorithm to preemptively fail to prevent excessive lagging that can be manually overwritten if one so chooses. That turns out to be when the stated epsilon is up to $10^{-3}$ with $H$-count of 15.
+For $(C+T)_3$, because the Qutrit Householder set is empty, running qutrit_t_pipeline.py should always fail, and the workaround qutrit_unified_t.py should always succeed. However, due to large runtime, there are some ceiling parameters that when hit, will cause the algorithm to preemptively fail to prevent excessive lagging that can be manually overwritten if one so chooses. That turns out to be when the stated epsilon is up to $10^{-3}$ with $H$-count of 15 when excessive runtime occurs.
 
 If one was interested in recreating the data collection of $N_R$ scaling, note that our run took upwards of 2 full days, and the Householder searches still timed out for $log(1/\epsilon) > 7$. To meet our research time constraints we set the time out to 900 seconds for the approximate synthesis algorithm, but one could remove the time out altogether to see if higher precision epsilons are synthesizable.
 
