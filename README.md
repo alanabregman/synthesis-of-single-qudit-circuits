@@ -18,8 +18,7 @@ This repository is organized into three folders, each containing the code for on
 
 This project was completed collaboratively but primary implementation contributions are listed below to indicate who worked most directly on each component. For questions about specific implementations, please contact the author by email, as listed above.
 
-- **Alana Bregman** — Householder search, lattice enumeration,
-  and norm solving algorithms for each pipeline.
+- **Alana Bregman** — Householder search and associated algorithms for each pipeline.
 - **Kumkum Nema** — $(C+R)_3$ exact synthesis algorithm, the $(C+T)_5$
   Sawicki–Karnas proof, and data analysis for $N_T$ and $N_R$ scaling.
 - **Weslee Nguyen** — $(C+T)_3$ exact synthesis algorithm and the $(C+T)_5$
