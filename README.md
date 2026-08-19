@@ -50,8 +50,12 @@ The following lies in folder Pipeline1_Qutrit_R:
 
 | File Name(s) | Function | Additional Notes |
 | --- | --- | --- |
-| (**1**) **enumerate_qutrit_r.py**, (**2**) **solve_qutrit_r_norm.py**, and (**3**) **householder_search_qutrit_r.py** | Row 1, Col 2 | Row 1, Col 3 |
-| Row 2, Col 1 | Row 2, Col 2 | Row 2, Col 3 |
+| **enumerate_qutrit_r.py** <br>  **solve_qutrit_r_norm.py** <br> **householder_search_qutrit_r.py** <br> | Approximate Synthesis using Householder Search | n/a |
+| **test_qutrit_r_householder.py** | Testing of the Householder Search algorithm | |
+| **qutrit_r_exact_synthesis.py** <br> **sde0_table.py** | Exact Synthesis in $(C+R)_3$ | |
+| **test_exactdecomp_roundtrip.py** <br> **test_Kalra_optimality_datacollection.py** | Testing of the Exact Synthesis algorithm | |
+| Row 2, Col 1 | The full Approximate-to-exact **Pipeline 1** | Row 2, Col 3 |
+| **pipeline1_outputs.csv** <br> **NR_vs_error_analysis.ipynb** | Data collection and analysis of <br> $N_R$ scaling vs synthesis error for Pipeline 1 | |
 
 
 - Approximate Synthesis using Householder Search: (**1**) **enumerate_qutrit_r.py**, (**2**) **solve_qutrit_r_norm.py**, and (**3**) **householder_search_qutrit_r.py**
