@@ -86,7 +86,8 @@ If one was interested in recreating the data collection of $N_R$ scaling, note t
 
 The grid search for the ququint approximate synthesis using Householder reflections also has an extremely high runtime, as the enumeration process is conducted in two layers of searching for $(v1,v2)$ pairs followed by anew search for $(v3,v4)$ pairs, prior to solving the norm-solving equation for $v_5$. Thus, in a setup where there is less of a time constraint it could be of interest to run this search without timeouts as well.
 
-# References
 [^1]:  E. J. Gustafson, H. Lamm, D. Liu, E. M. Murairi, and S. Zhu, Synthesis of single-qutrit circuits from Clifford+R gates, Physical Review A, 112 (2025), p. 062414
-[^2]: id="2">[2]</a>  A. R. Kalra, M. Mosca, and D. Valluri, Synthesis and arithmetic of single qutrit circuits, Quantum, 9 (2025), p. 1647
-[^3] id="3">[3]</a>  S. Prakash, A. Jain, B. Kapur, and S. Seth, Normal form for single-qutrit Clifford+T operators and synthesis of single-qutrit gates, Physical Review A, 98 (2018), p. 032304
+
+[^2]: A. R. Kalra, M. Mosca, and D. Valluri, Synthesis and arithmetic of single qutrit circuits, Quantum, 9 (2025), p. 1647
+
+[^3]: S. Prakash, A. Jain, B. Kapur, and S. Seth, Normal form for single-qutrit Clifford+T operators and synthesis of single-qutrit gates, Physical Review A, 98 (2018), p. 032304
