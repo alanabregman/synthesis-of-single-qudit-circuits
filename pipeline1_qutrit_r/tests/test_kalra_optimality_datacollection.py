@@ -94,49 +94,49 @@ def large_batch_data(trials):
 
     return (input_word_lengths, input_matrices, input_R_counts, input_sdes, output_word_lengths, output_R_counts, output_words)
 
+# adjusted version of the above function to understand body R count vs tail R count
+# def large_batch_data(trials):
+#     #input data collectors
 
-def large_batch_data(trials):
-    #input data collectors
+#     input_word_lengths = []
+#     input_matrices = []
+#     input_R_counts = []
+#     input_sdes = []
 
-    input_word_lengths = []
-    input_matrices = []
-    input_R_counts = []
-    input_sdes = []
+#     output_word_lengths = []
+#     output_R_counts_body = []
+#     output_R_counts_tail = []
+#     output_words = []
 
-    output_word_lengths = []
-    output_R_counts_body = []
-    output_R_counts_tail = []
-    output_words = []
+#     for _ in range(trials):
 
-    for _ in range(trials):
+#         #data from alg input
+#         input_info = construct_M()
 
-        #data from alg input
-        input_info = construct_M()
+#         input_word_length = input_info[0]
+#         rand_matrix = input_info[1]
+#         input_R_count = input_info[2]
+#         input_sde = input_info[3]
 
-        input_word_length = input_info[0]
-        rand_matrix = input_info[1]
-        input_R_count = input_info[2]
-        input_sde = input_info[3]
+#         input_word_lengths.append(input_word_length)
+#         input_matrices.append(rand_matrix)
+#         input_R_counts.append(input_R_count)
+#         input_sdes.append(input_sde)
 
-        input_word_lengths.append(input_word_length)
-        input_matrices.append(rand_matrix)
-        input_R_counts.append(input_R_count)
-        input_sdes.append(input_sde)
+#         #data from alg output
+#         result = qr.CR_decomposition(rand_matrix)
 
-        #data from alg output
-        result = qr.CR_decomposition(rand_matrix)
+#         output_word = result[0]
+#         output_word_length = len(output_word)
+#         output_R_count_body = result[1]
+#         output_R_count_tail = result[2]
 
-        output_word = result[0]
-        output_word_length = len(output_word)
-        output_R_count_body = result[1]
-        output_R_count_tail = result[2]
+#         output_words.append(output_word)
+#         output_word_lengths.append(output_word_length)
+#         output_R_counts_body.append(output_R_count_body)
+#         output_R_counts_tail.append(output_R_count_tail)
 
-        output_words.append(output_word)
-        output_word_lengths.append(output_word_length)
-        output_R_counts_body.append(output_R_count_body)
-        output_R_counts_tail.append(output_R_count_tail)
-
-    return (input_sdes, output_R_counts_body, output_R_counts_tail)
+#     return (input_sdes, output_R_counts_body, output_R_counts_tail)
 
 #key:
 #input word lengths = [0]
