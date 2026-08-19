@@ -52,7 +52,7 @@ The following lies in folder Pipeline1_Qutrit_R:
 - Exact Synthesis in $(C+R)_3$: **qutrit_r_exact_synthesis.py** and **sde0_table.py**
 - Testing of the Exact Synthesis algorithm: **test_exactdecomp_roundtrip.py** and **test_Kalra_optimality_datacollection.py**
 - The full Approximate-to-exact **Pipeline 1**: **qutrit_r_pipeline.py**
-- Data collection and analysis of $N_R$ scaling versus synthesis error for Pipeline 1: 
+- Data collection and analysis of $N_R$ scaling versus synthesis error for Pipeline 1: **pipeline1_outputs.csv** and **NR_vs_error_analysis.ipynb**
 
 The following lies in folder Pipeline2_Qutrit_T:
 
@@ -63,7 +63,7 @@ The following lies in folder Pipeline2_Qutrit_T:
 - Modified Approximate Synthesis using "cleaved" Householder search: **Qutrit_Approximate_Cleaver.py**
 - Version 2: Approximate-to-exact **Pipeline 2**: **Qutrit_Unified_T.py**
 - Further details on the Householder set and limited algebraic characterization: **Clifford+T_Details_3.pdf**
-- Data collection and analysis of $N_T$ scaling versus synthesis error for Pipeline 2 (Version 2):  
+- Data collection and analysis of $N_T$ scaling versus synthesis error for Pipeline 2 (Version 2):  **pipeline2_outputs.csv** and **NT_vs_error_analysis.ipynb**
 
 The following lies in folder Pipeline3_Ququint_T:
 
